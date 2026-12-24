@@ -495,19 +495,30 @@ html, body {
 
 /* Mobile <= 768px: tuck characters below caption */
 @media (max-width: 768px) {
+  :root { --cake-width: clamp(240px, 66vw, 330px); }
+
+  .page {
+    padding: max(56px, calc(44px + env(safe-area-inset-top))) 12px max(16px, env(safe-area-inset-bottom));
+  }
+
   .cake-stage {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto;
-    gap: 12px;
+    gap: 10px;
   }
 
   .center-col {
     grid-column: 1 / -1;
     grid-row: 1;
+    gap: 10px;
+  }
+
+  .caption {
+    font-size: clamp(1.6rem, 6.5vw, 2.1rem);
   }
 
   .side-char {
-    width: 96px;
+    width: 82px;
   }
 
   .char-left { grid-column: 1; grid-row: 2; justify-self: end; }

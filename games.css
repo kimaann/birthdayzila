@@ -123,6 +123,8 @@ html, body {
 
 .cabinet {
   width: 100%;
+  max-width: 100%;
+  overflow: hidden;
   background: linear-gradient(180deg, #FFD8E8 0%, var(--pink-soft) 100%);
   border: 3px solid var(--white);
   border-radius: 28px;
@@ -167,11 +169,13 @@ html, body {
 .cabinet-panel {
   margin-top: 12px;
   padding: 10px 12px;
+  max-width: 100%;
+  overflow: hidden;
   background: rgba(255, 255, 255, 0.65);
   border-radius: 18px;
   border: 2px solid var(--white);
   display: grid;
-  grid-template-columns: 46px 1fr 56px;
+  grid-template-columns: 46px minmax(0, 1fr) 56px;
   align-items: center;
   gap: 8px;
 }
@@ -422,48 +426,60 @@ html, body {
   to { transform: translateX(120%); }
 }
 
-/* Mobile <= 900px: machine on top, infinite auto-swipe strip below */
+/* Mobile <= 900px: machine on top, infinite CSS transform marquee below */
 @media (max-width: 900px) {
   .page {
     justify-content: flex-start;
-    padding-top: 52px;
+    padding: max(56px, calc(44px + env(safe-area-inset-top))) 12px max(20px, env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+
+  .page-title {
+    font-size: clamp(2.1rem, 8.5vw, 2.8rem);
   }
 
   .game-stage {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 18px;
+    gap: 14px;
   }
 
   .machine-wrap {
-    max-width: 420px;
+    max-width: 400px;
   }
 
   .polaroid-strip {
     display: block;
     width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 12px 0 8px;
-  }
-
-  .polaroid-strip::-webkit-scrollbar {
-    display: none;
+    overflow: hidden;
+    padding: 10px 0 6px;
   }
 
   .polaroid-track {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
+    padding-right: 12px;
     width: max-content;
-    padding: 0 12px;
+    will-change: transform;
+    animation: polaroidMarquee 22s linear infinite;
+  }
+
+  .polaroid-track.is-paused {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) {
+    .polaroid-strip:hover .polaroid-track {
+      animation-play-state: paused;
+    }
   }
 
   .polaroid,
   .polaroid.p1, .polaroid.p2, .polaroid.p3,
   .polaroid.p4, .polaroid.p5, .polaroid.p6 {
-    width: 130px;
+    width: 118px;
     flex: 0 0 auto;
     transform: rotate(0deg);
   }
@@ -474,6 +490,41 @@ html, body {
   .polaroid.is-clone {
     display: block;
   }
+}
+
+@keyframes polaroidMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (max-width: 520px) {
+  .cabinet {
+    padding: 10px 10px 14px;
+    border-radius: 22px;
+  }
+
+  .cabinet-panel {
+    grid-template-columns: 36px minmax(0, 1fr) 44px;
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .joystick-area { width: 36px; height: 38px; }
+  .joystick-base { width: 28px; height: 10px; }
+  .joystick-stick { height: 18px; }
+
+  .controls { gap: 5px; }
+  .ctrl-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 0.9rem;
+  }
+  .ctrl-drop { padding: 0 12px; }
+
+  .prize-chute { height: 38px; padding: 3px; }
+  .chute-flap { height: 13px; }
+  .chute-label { font-size: 0.52rem; }
 }
 
 /* Completion overlay */

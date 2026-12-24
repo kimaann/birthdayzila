@@ -513,28 +513,16 @@
     updateUI();
   });
 
-  // Mobile infinite auto-swipe strip
-  let stripPaused = false;
-  if (polaroidStrip) {
-    polaroidStrip.addEventListener('pointerdown', () => { stripPaused = true; });
-    polaroidStrip.addEventListener('pointerup', () => { stripPaused = false; });
-    polaroidStrip.addEventListener('pointercancel', () => { stripPaused = false; });
-    polaroidStrip.addEventListener('mouseenter', () => { stripPaused = true; });
-    polaroidStrip.addEventListener('mouseleave', () => { stripPaused = false; });
-
-    function autoScrollStrip() {
-      if (!reducedMotion && !stripPaused && window.innerWidth <= 900) {
-        const half = polaroidTrack.scrollWidth / 2;
-        if (half > 0) {
-          polaroidStrip.scrollLeft += 0.65;
-          if (polaroidStrip.scrollLeft >= half) {
-            polaroidStrip.scrollLeft -= half;
-          }
-        }
-      }
-      requestAnimationFrame(autoScrollStrip);
-    }
-    requestAnimationFrame(autoScrollStrip);
+  // Mobile infinite CSS marquee touch-pause/resume
+  if (polaroidStrip && polaroidTrack) {
+    const pauseStrip = () => polaroidTrack.classList.add('is-paused');
+    const resumeStrip = () => polaroidTrack.classList.remove('is-paused');
+    polaroidStrip.addEventListener('pointerdown', pauseStrip, { passive: true });
+    polaroidStrip.addEventListener('touchstart', pauseStrip, { passive: true });
+    polaroidStrip.addEventListener('pointerup', resumeStrip);
+    polaroidStrip.addEventListener('pointercancel', resumeStrip);
+    polaroidStrip.addEventListener('touchend', resumeStrip);
+    polaroidStrip.addEventListener('touchcancel', resumeStrip);
   }
 
   window.addEventListener('resize', resizeCanvases);

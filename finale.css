@@ -427,20 +427,35 @@ html, body {
 
 /* Mobile <= 768px: wide video on top, teddy & doll side-by-side below */
 @media (max-width: 768px) {
+  .page {
+    padding: max(56px, calc(44px + env(safe-area-inset-top))) 14px max(20px, env(safe-area-inset-bottom));
+    gap: 12px;
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 8.2vw, 2.7rem);
+  }
+
   .finale-stage {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto;
-    gap: 14px 10px;
+    gap: 12px 10px;
   }
 
   .video-col {
     grid-column: 1 / -1;
     grid-row: 1;
     width: 100%;
+    gap: 12px;
+  }
+
+  .video-frame {
+    padding: 7px;
+    border-radius: 18px;
   }
 
   .side-char {
-    width: 96px;
+    width: 84px;
   }
 
   .char-left { grid-column: 1; grid-row: 2; justify-self: end; }
