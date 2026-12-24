@@ -242,11 +242,11 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
   const hatSvg = document.getElementById('hat-svg');
   const storyHeadline = document.getElementById('story-headline');
   const storyAgeVal = document.getElementById('story-age-val');
-  const storySticker = document.getElementById('story-sticker');
+  const storyStickerLeft = document.getElementById('story-sticker-left');
+  const storyStickerRight = document.getElementById('story-sticker-right');
+  const storyLiliesSvg = document.getElementById('story-lilies-svg');
+  const storyDollsSvg = document.getElementById('story-dolls-svg');
   const musicPill = document.getElementById('music-pill');
-  const musicDisc = document.getElementById('music-disc');
-  const musicCoverImg = document.getElementById('music-cover-img');
-  const vinylSvg = document.getElementById('vinyl-svg');
   const musicLabel = document.getElementById('music-label');
 
   const fileInput = document.getElementById('share-file-input');
@@ -267,13 +267,9 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
     musicLabel.textContent = SHARE_SONG_LABEL;
     musicLabel.hidden = false;
   }
-  if (SHARE_STICKER_SRC) storySticker.src = SHARE_STICKER_SRC;
-  if (SHARE_COVER_SRC) {
-    musicCoverImg.src = SHARE_COVER_SRC;
-    musicCoverImg.onload = () => {
-      musicCoverImg.hidden = false;
-      vinylSvg.style.display = 'none';
-    };
+  if (SHARE_STICKER_SRC) {
+    storyStickerLeft.src = SHARE_STICKER_SRC;
+    storyStickerRight.src = SHARE_STICKER_SRC;
   }
 
   let uploadedImg = null;
@@ -324,7 +320,6 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
 
   function stopSongPreview() {
     songSpinning = false;
-    musicDisc.classList.remove('is-spinning');
     if (songAudio) {
       try { songAudio.pause(); } catch (_) {}
     }
@@ -459,7 +454,6 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
       return;
     }
     songSpinning = true;
-    musicDisc.classList.add('is-spinning');
     if (SHARE_SONG_SRC) {
       if (!songAudio) {
         songAudio = new Audio(SHARE_SONG_SRC);
@@ -510,6 +504,26 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
       g.fillStyle = rg;
       g.fillRect(0, 0, CW, CH);
     }
+
+    async function drawSvgEl(svgEl, dx, dy, dw, dh) {
+      if (!svgEl) return;
+      const svgStr = new XMLSerializer().serializeToString(svgEl);
+      const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const svgUrl = URL.createObjectURL(svgBlob);
+      await new Promise((res) => {
+        const img = new Image();
+        img.onload = () => {
+          g.drawImage(img, dx, dy, dw, dh);
+          URL.revokeObjectURL(svgUrl);
+          res();
+        };
+        img.onerror = () => { URL.revokeObjectURL(svgUrl); res(); };
+        img.src = svgUrl;
+      });
+    }
+
+    // Scattered lily blossoms
+    await drawSvgEl(storyLiliesSvg, 0, 0, CW, CH);
 
     // Circular photo stage
     const scaleFactor = CW / (storyCard.clientWidth || 310);
@@ -592,7 +606,7 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
     g.font = '700 84px Quicksand, sans-serif';
     g.fillText(SHARE_AGE, 270, 1412);
 
-    // Music Pill
+    // Music Pill (clean roomy left space + || and ▶ on right)
     const px = 450;
     const py = 1344;
     const pw = 520;
@@ -607,36 +621,12 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
     g.fill();
     g.restore();
 
-    // Disc inside pill
-    const dcx = px + 62;
     const dcy = py + ph / 2;
-    const dr = 42;
-    g.save();
-    g.beginPath();
-    g.arc(dcx, dcy, dr, 0, Math.PI * 2);
-    g.clip();
-    if (musicCoverImg.complete && musicCoverImg.naturalWidth > 0 && !musicCoverImg.hidden) {
-      g.drawImage(musicCoverImg, dcx - dr, dcy - dr, dr * 2, dr * 2);
-    } else {
-      g.fillStyle = '#FAD6E5';
-      g.fillRect(dcx - dr, dcy - dr, dr * 2, dr * 2);
-      g.fillStyle = '#F28BB2';
-      g.beginPath();
-      g.arc(dcx, dcy, 16, 0, Math.PI * 2);
-      g.fill();
-    }
-    g.restore();
-    g.strokeStyle = '#F7B2CC';
-    g.lineWidth = 3;
-    g.beginPath();
-    g.arc(dcx, dcy, dr, 0, Math.PI * 2);
-    g.stroke();
-
     if (SHARE_SONG_LABEL) {
       g.fillStyle = '#7D3453';
       g.textAlign = 'left';
       g.font = '700 28px Quicksand, sans-serif';
-      g.fillText(SHARE_SONG_LABEL, dcx + 60, dcy + 10);
+      g.fillText(SHARE_SONG_LABEL, px + 32, dcy + 10);
     }
 
     // Pause || & Play triangle icons
@@ -651,17 +641,35 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
     g.closePath();
     g.fill();
 
-    // Bottom-left corner sticker
-    if (storySticker.complete && storySticker.naturalWidth > 0 && storySticker.style.display !== 'none') {
-      const sw = 250;
-      const sh = sw * (storySticker.naturalHeight / storySticker.naturalWidth);
+    // Flanking left & right stickers (right mirrored)
+    if (storyStickerLeft.complete && storyStickerLeft.naturalWidth > 0 && storyStickerLeft.style.display !== 'none') {
+      const sw = CW * 0.24;
+      const sh = sw * (storyStickerLeft.naturalHeight / storyStickerLeft.naturalWidth);
+      const sy = CH * 0.40 + sh / 2;
+
       g.save();
-      g.shadowColor = 'rgba(229, 107, 154, 0.4)';
+      g.shadowColor = 'rgba(229, 107, 154, 0.36)';
       g.shadowBlur = 18;
       g.shadowOffsetY = 6;
-      g.drawImage(storySticker, 64, CH - sh - 72, sw, sh);
+      g.translate(CW * 0.04 + sw / 2, sy);
+      g.rotate((-5 * Math.PI) / 180);
+      g.drawImage(storyStickerLeft, -sw / 2, -sh / 2, sw, sh);
+      g.restore();
+
+      g.save();
+      g.shadowColor = 'rgba(229, 107, 154, 0.36)';
+      g.shadowBlur = 18;
+      g.shadowOffsetY = 6;
+      g.translate(CW * 0.96 - sw / 2, sy);
+      g.rotate((5 * Math.PI) / 180);
+      g.scale(-1, 1);
+      g.drawImage(storyStickerLeft, -sw / 2, -sh / 2, sw, sh);
       g.restore();
     }
+
+    // 4 pastel plush dolls across bottom center
+    const dw = CW * 0.88;
+    await drawSvgEl(storyDollsSvg, CW * 0.06, CH * 0.975 - dw * (94 / 340), dw, dw * (94 / 340));
 
     return new Promise((resolve) => out.toBlob(resolve, 'image/png'));
   }
