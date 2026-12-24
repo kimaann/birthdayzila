@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Video For You — Zila's Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./finale.css">
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="bg-decor" aria-hidden="true">
+    <div class="lace-frame"></div>
+    <svg class="bunting" viewBox="0 0 800 54" preserveAspectRatio="none">
+      <path d="M0,6 Q200,30 400,10 Q600,30 800,6" fill="none" stroke="#F28BB2" stroke-width="2.5"/>
+      <polygon points="45,12 75,14 58,42" fill="#F7B2CC"/>
+      <polygon points="125,18 155,20 138,46" fill="#FFFFFF"/>
+      <polygon points="205,21 235,21 220,48" fill="#FAD6E5"/>
+      <polygon points="285,18 315,16 301,44" fill="#F28BB2"/>
+      <polygon points="385,11 415,11 400,38" fill="#FFFFFF"/>
+      <polygon points="485,16 515,18 499,44" fill="#F7B2CC"/>
+      <polygon points="565,21 595,21 580,48" fill="#FAD6E5"/>
+      <polygon points="645,20 675,18 662,46" fill="#FFFFFF"/>
+      <polygon points="725,14 755,12 742,42" fill="#F28BB2"/>
+    </svg>
+    <span class="bokeh bk1"></span>
+    <span class="bokeh bk2"></span>
+    <span class="bokeh bk3"></span>
+    <span class="float-deco d1">🩷</span>
+    <span class="float-deco d2">✨</span>
+    <span class="float-deco d3">🎀</span>
+    <span class="float-deco d4">🩷</span>
+    <span class="float-deco d5">✨</span>
+  </div>
+
+  <a href="./index.html" class="home-link">← Home</a>
+
+  <main class="page">
+    <h1 class="page-title" id="page-title">A Little Video For You 🩷</h1>
+
+    <section class="finale-stage" aria-label="Birthday video surprise">
+      <figure class="side-char char-left" id="char-left">
+        <img src="./assets/teddy.svg" alt="Cute pastel teddy bear" draggable="false">
+      </figure>
+
+      <div class="video-col">
+        <div class="video-frame">
+          <span class="frame-bow" aria-hidden="true">🎀</span>
+
+          <div class="video-inner">
+            <div id="yt-player"></div>
+
+            <div class="video-placeholder" id="video-placeholder" hidden>
+              <span class="ph-icon">🎬🩷</span>
+              <p class="ph-title">Video Surprise Ready!</p>
+              <p class="ph-sub">Paste your YouTube URL in <code>finale.js</code> to play your video here.</p>
+            </div>
+
+            <!-- Envelope Cover Overlay -->
+            <div class="envelope-cover" id="envelope-cover">
+              <div class="env-trim"></div>
+              <div class="env-side env-left"></div>
+              <div class="env-side env-right"></div>
+              <div class="env-bottom"></div>
+              <div class="env-top-flap"></div>
+
+              <button type="button" class="wax-play-btn" id="seal-btn" aria-label="Open envelope and play video">
+                <span class="seal-heart">🩷</span>
+                <span class="seal-play">▶</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="play-pill" id="main-play-btn">Play video</button>
+
+        <div class="finale-card" id="finale-card" hidden>
+          <p class="finale-text" id="finale-text">Happy Birthday, Zila! 🧸🩷</p>
+          <div class="finale-actions">
+            <button type="button" class="action-btn primary" id="btn-replay-video">Replay Video</button>
+            <a href="./index.html" class="action-btn secondary">Back to Home</a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="side-char char-right" id="char-right">
+        <img src="./assets/doll.svg" alt="Cute pastel doll" draggable="false">
+      </figure>
+    </section>
+  </main>
+
+  <script src="./finale.js"></script>
+</body>
+</html>
