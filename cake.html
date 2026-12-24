@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise — Zila's Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./cake.css">
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="bg-decor" aria-hidden="true">
+    <div class="lace-frame"></div>
+    <svg class="bunting" viewBox="0 0 800 54" preserveAspectRatio="none">
+      <path d="M0,6 Q200,30 400,10 Q600,30 800,6" fill="none" stroke="#F28BB2" stroke-width="2.5"/>
+      <polygon points="45,12 75,14 58,42" fill="#F7B2CC"/>
+      <polygon points="125,18 155,20 138,46" fill="#FFFFFF"/>
+      <polygon points="205,21 235,21 220,48" fill="#FAD6E5"/>
+      <polygon points="285,18 315,16 301,44" fill="#F28BB2"/>
+      <polygon points="385,11 415,11 400,38" fill="#FFFFFF"/>
+      <polygon points="485,16 515,18 499,44" fill="#F7B2CC"/>
+      <polygon points="565,21 595,21 580,48" fill="#FAD6E5"/>
+      <polygon points="645,20 675,18 662,46" fill="#FFFFFF"/>
+      <polygon points="725,14 755,12 742,42" fill="#F28BB2"/>
+    </svg>
+    <span class="float-deco b1">🎈</span>
+    <span class="float-deco b2">🩷</span>
+    <span class="float-deco b3">✨</span>
+    <span class="float-deco b4">🎈</span>
+    <span class="float-deco b5">🎀</span>
+    <span class="float-deco b6">✨</span>
+  </div>
+
+  <a href="./index.html" class="corner-pill home-link">← Home</a>
+  <button type="button" class="corner-pill replay-btn" id="btn-replay" title="Replay surprise">↻ Replay</button>
+
+  <main class="page">
+    <section class="cake-stage" aria-label="Birthday cake surprise">
+      <figure class="side-char char-left" id="char-left">
+        <img src="./assets/teddy.svg" alt="Cute pastel teddy bear" draggable="false">
+      </figure>
+
+      <div class="center-col">
+        <div class="tap-pill" id="tap-pill" aria-live="polite">0 / 10</div>
+
+        <div class="cake-arena" id="cake-arena">
+          <div class="cake-doily" aria-hidden="true"></div>
+
+          <!-- Interactive Cake -->
+          <button type="button" class="cake-btn" id="cake-btn" aria-label="Tap the birthday cake">
+            <!-- Envelope inside cake (revealed on burst) -->
+            <div class="envelope-wrap" id="envelope-wrap">
+              <div class="envelope" id="envelope">
+                <div class="env-back"></div>
+                <div class="env-paper"></div>
+                <div class="env-front"></div>
+                <div class="env-flap"></div>
+                <div class="wax-seal">🩷</div>
+              </div>
+            </div>
+
+            <!-- Lower Jagged Cake Base -->
+            <svg class="cake-base" viewBox="0 0 240 130" aria-hidden="true">
+              <ellipse cx="120" cy="116" rx="102" ry="12" fill="#FFFFFF" stroke="#F7B2CC" stroke-width="2"/>
+              <path d="M36,52 L48,40 L64,54 L82,38 L100,53 L120,37 L140,53 L158,38 L176,54 L192,40 L204,52 L204,108 Q120,124 36,108 Z" fill="#FAD6E5" stroke="#FFFFFF" stroke-width="2.5"/>
+              <path d="M36,80 Q120,94 204,80 L204,88 Q120,102 36,88 Z" fill="#FFFBFD" opacity="0.85"/>
+              <!-- Base cracks -->
+              <g class="crack-group c-lvl1" stroke="#7D3453" stroke-width="2" fill="none" stroke-linecap="round">
+                <path d="M72,62 L78,76 L73,88"/>
+                <path d="M166,58 L160,72 L168,84"/>
+              </g>
+              <g class="crack-group c-lvl2" stroke="#7D3453" stroke-width="2.2" fill="none" stroke-linecap="round">
+                <path d="M118,54 L112,72 L122,86 L116,102"/>
+                <path d="M78,76 L90,82"/>
+              </g>
+              <g class="crack-group c-lvl3" stroke="#E56B9A" stroke-width="2.6" fill="none" stroke-linecap="round">
+                <path d="M54,70 L66,84 L58,98"/>
+                <path d="M184,68 L174,84 L182,100"/>
+              </g>
+            </svg>
+
+            <!-- Upper Lid / Icing + Candle (pops off on tap 10) -->
+            <div class="cake-lid" id="cake-lid">
+              <div class="candle-wrap" id="candle-wrap">
+                <div class="flame" id="flame"></div>
+                <div class="smoke" id="smoke"></div>
+                <div class="candle-stick"></div>
+              </div>
+              <svg class="cake-top-svg" viewBox="0 0 240 96" aria-hidden="true">
+                <path d="M34,44 Q34,24 120,24 Q206,24 206,44 L206,66 Q190,78 176,64 Q162,78 146,64 Q132,78 120,66 Q106,78 92,64 Q78,78 64,64 Q50,78 34,66 Z" fill="#FFFBFD" stroke="#F7B2CC" stroke-width="2.5"/>
+                <circle cx="66" cy="40" r="4" fill="#F28BB2"/>
+                <circle cx="174" cy="40" r="4" fill="#F28BB2"/>
+                <circle cx="92" cy="48" r="3.5" fill="#F7B2CC"/>
+                <circle cx="148" cy="48" r="3.5" fill="#F7B2CC"/>
+                <!-- Little pink bow on cake -->
+                <path d="M120,56 L104,48 Q100,56 104,64 Z" fill="#F28BB2" stroke="#FFFFFF" stroke-width="1.5"/>
+                <path d="M120,56 L136,48 Q140,56 136,64 Z" fill="#F28BB2" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle cx="120" cy="56" r="4" fill="#E56B9A" stroke="#FFFFFF" stroke-width="1.5"/>
+                <!-- Lid cracks -->
+                <g class="crack-group c-lvl1" stroke="#7D3453" stroke-width="1.8" fill="none" stroke-linecap="round">
+                  <path d="M84,32 L90,46"/>
+                </g>
+                <g class="crack-group c-lvl2" stroke="#7D3453" stroke-width="2" fill="none" stroke-linecap="round">
+                  <path d="M154,30 L146,44 L152,58"/>
+                </g>
+                <g class="crack-group c-lvl3" stroke="#E56B9A" stroke-width="2.4" fill="none" stroke-linecap="round">
+                  <path d="M118,28 L124,42 L116,52"/>
+                </g>
+              </svg>
+            </div>
+          </button>
+        </div>
+
+        <p class="caption" id="caption">Tap Tap to see the surprise</p>
+      </div>
+
+      <figure class="side-char char-right" id="char-right">
+        <img src="./assets/doll.svg" alt="Cute pastel doll" draggable="false">
+      </figure>
+    </section>
+  </main>
+
+  <!-- Scrollable Birthday Letter Modal -->
+  <div class="modal" id="letter-modal" hidden role="dialog" aria-modal="true" aria-labelledby="letter-greeting">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="stationery">
+      <span class="stationery-bow" aria-hidden="true">🎀</span>
+      <div class="stationery-inner">
+        <h2 class="letter-greeting" id="letter-greeting"></h2>
+        <div class="letter-scroll" id="letter-body"></div>
+        <p class="letter-signature" id="letter-signature"></p>
+        <div class="modal-actions">
+          <button type="button" class="action-btn secondary" id="btn-close">Close Letter</button>
+          <!-- Update href when next page is ready -->
+          <a href="./finale.html" class="action-btn primary">Next →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./cake.js"></script>
+</body>
+</html>
