@@ -26,7 +26,7 @@ const FINALE_TEXT = "Happy Birthday, Zila! 🧸🩷";
   let rafId = null;
 
   function parseYouTubeId(url) {
-    if (!url || url === 'https://youtu.be/AizKUNPU1CM') return null;
+    if (!url || url === 'PASTE_YOUTUBE_UNLISTED_URL_HERE') return null;
     const trimmed = url.trim();
     if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) return trimmed;
     const match = trimmed.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
@@ -129,14 +129,13 @@ const FINALE_TEXT = "Happy Birthday, Zila! 🧸🩷";
 
   window.onYouTubeIframeAPIReady = () => {
     if (!videoId || !window.YT) return;
+    const playerVars = { controls: 1, playsinline: 1, rel: 0 };
+    if (window.location.protocol.startsWith('http')) {
+      playerVars.origin = window.location.origin;
+    }
     player = new YT.Player('yt-player', {
       videoId,
-      playerVars: {
-        controls: 1,
-        playsinline: 1,
-        rel: 0,
-        origin: window.location.origin
-      },
+      playerVars,
       events: {
         onReady: (ev) => {
           playerReady = true;
@@ -194,6 +193,15 @@ const FINALE_TEXT = "Happy Birthday, Zila! 🧸🩷";
       }
     } else {
       pendingPlay = true;
+      setTimeout(() => {
+        if (!playerReady && videoId) {
+          const container = document.getElementById('yt-player');
+          if (container && container.tagName !== 'IFRAME') {
+            container.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1&controls=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+            mainPlayBtn.textContent = 'Pause video';
+          }
+        }
+      }, 650);
     }
   }
 
