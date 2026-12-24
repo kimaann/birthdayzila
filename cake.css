@@ -389,11 +389,11 @@ html, body {
 
 .letter-header {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 14px;
-  padding-top: 6px;
+  padding-top: 4px;
 }
 
 .letter-greeting {
@@ -403,57 +403,72 @@ html, body {
   color: var(--pink-deep);
 }
 
-.letter-polaroid {
+.letter-sticker-wrap {
   position: relative;
   flex: 0 0 auto;
-  width: clamp(72px, 21vw, 108px);
-  padding: 4px 4px 10px;
-  background: var(--white);
-  border-radius: 4px;
-  box-shadow: 0 6px 16px rgba(229, 107, 154, 0.24);
-  transform: rotate(5deg);
-  margin-right: 4px;
-}
-
-.polaroid-tape {
-  position: absolute;
-  top: -6px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-3deg);
-  width: 28px;
-  height: 10px;
-  background: rgba(247, 178, 204, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  border-radius: 2px;
-  z-index: 2;
-}
-
-.polaroid-frame {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 2px;
-  background: #FFEAF2;
+  width: clamp(98px, 28vw, 138px);
+  aspect-ratio: 1.15 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.polaroid-frame img {
+.sticker-balloons,
+.sticker-lilies {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  display: block;
+  pointer-events: none;
+  overflow: visible;
 }
 
-.polaroid-fallback {
-  display: none;
-  font-size: 1.5rem;
+.sticker-balloons { z-index: 1; }
+.sticker-lilies { z-index: 3; }
+
+.letter-sticker {
+  position: relative;
+  z-index: 2;
+  width: 58%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(229, 107, 154, 0.38)) drop-shadow(0 1px 2px rgba(125, 52, 83, 0.16));
+  animation: stickerWobble 3.8s ease-in-out infinite;
 }
 
-.letter-polaroid.is-fallback img { display: none; }
-.letter-polaroid.is-fallback .polaroid-fallback { display: block; }
+.balloon {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: balloonBob 3.4s ease-in-out infinite;
+}
+
+.b-l2 { animation-delay: 0.7s; }
+.b-r1 { animation-delay: 1.2s; }
+.b-r2 { animation-delay: 0.4s; }
+
+.lily {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: lilySway 4.2s ease-in-out infinite;
+}
+
+.l-right { animation-delay: 0.9s; }
+.l-mid { animation-delay: 1.6s; }
+
+@keyframes stickerWobble {
+  0%, 100% { transform: rotate(-3.5deg) translateY(0); }
+  50% { transform: rotate(3.5deg) translateY(-3px); }
+}
+
+@keyframes balloonBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes lilySway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
 
 .letter-scroll {
   max-height: 55vh;

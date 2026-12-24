@@ -228,13 +228,54 @@
         <div class="letter-scroll" id="letter-scroll">
           <div class="letter-header">
             <h2 class="letter-greeting" id="letter-greeting"></h2>
-            <figure class="letter-polaroid" id="letter-polaroid">
-              <span class="polaroid-tape" aria-hidden="true"></span>
-              <div class="polaroid-frame">
-                <img id="letter-photo" alt="Zila" onerror="this.closest('.letter-polaroid').classList.add('is-fallback')">
-                <div class="polaroid-fallback" aria-hidden="true">🩷</div>
-              </div>
-            </figure>
+            <div class="letter-sticker-wrap">
+              <!-- Flanking Pastel Balloons (SVG) -->
+              <svg class="sticker-balloons" viewBox="0 0 140 120" aria-hidden="true">
+                <g class="balloon b-l1">
+                  <path d="M22,42 Q18,68 28,92" fill="none" stroke="#E56B9A" stroke-width="1.2" stroke-linecap="round"/>
+                  <ellipse cx="22" cy="26" rx="13" ry="16" fill="#FFD6E7" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <path d="M16,18 Q18,13 22,14" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <g class="balloon b-l2">
+                  <path d="M36,54 Q32,76 40,96" fill="none" stroke="#F28BB2" stroke-width="1.2" stroke-linecap="round"/>
+                  <ellipse cx="36" cy="39" rx="11" ry="14" fill="#F7B2CC" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <path d="M31,32 Q33,28 36,29" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+                <g class="balloon b-r1">
+                  <path d="M118,42 Q122,68 112,92" fill="none" stroke="#E56B9A" stroke-width="1.2" stroke-linecap="round"/>
+                  <ellipse cx="118" cy="26" rx="13" ry="16" fill="#F28BB2" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <path d="M112,18 Q114,13 118,14" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <g class="balloon b-r2">
+                  <path d="M104,54 Q108,76 100,96" fill="none" stroke="#F28BB2" stroke-width="1.2" stroke-linecap="round"/>
+                  <ellipse cx="104" cy="39" rx="11" ry="14" fill="#FFF0F5" stroke="#F7B2CC" stroke-width="1.5"/>
+                  <path d="M99,32 Q101,28 104,29" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+              </svg>
+
+              <!-- Head Sticker -->
+              <img class="letter-sticker" id="letter-photo" alt="Zila" onerror="this.style.display='none'">
+
+              <!-- Dainty Lily Flowers (SVG) -->
+              <svg class="sticker-lilies" viewBox="0 0 140 120" aria-hidden="true">
+                <g class="lily l-left" transform="translate(26, 94) rotate(-14)">
+                  <path d="M-12,4 Q-16,-6 -4,-4 Z" fill="#9FC4A8"/>
+                  <path d="M0,-14 Q5,-6 0,0 Q-5,-6 0,-14 M13,-4 Q5,1 0,0 Q5,-7 13,-4 M8,12 Q1,6 0,0 Q7,4 8,12 M-8,12 Q-7,4 0,0 Q-1,6 -8,12 M-13,-4 Q-5,-7 0,0 Q-5,1 -13,-4" fill="#FFFBFD" stroke="#F7B2CC" stroke-width="1.1"/>
+                  <circle cx="0" cy="0" r="3.2" fill="#FAD6E5"/>
+                  <circle cx="-1.5" cy="-1.5" r="0.9" fill="#F6B885"/><circle cx="1.6" cy="-1" r="0.9" fill="#F6B885"/><circle cx="0" cy="1.8" r="0.9" fill="#F6B885"/>
+                </g>
+                <g class="lily l-right" transform="translate(114, 92) rotate(16)">
+                  <path d="M12,4 Q16,-6 4,-4 Z" fill="#9FC4A8"/>
+                  <path d="M0,-14 Q5,-6 0,0 Q-5,-6 0,-14 M13,-4 Q5,1 0,0 Q5,-7 13,-4 M8,12 Q1,6 0,0 Q7,4 8,12 M-8,12 Q-7,4 0,0 Q-1,6 -8,12 M-13,-4 Q-5,-7 0,0 Q-5,1 -13,-4" fill="#FFEAF2" stroke="#F28BB2" stroke-width="1.1"/>
+                  <circle cx="0" cy="0" r="3.2" fill="#F7B2CC"/>
+                  <circle cx="-1.5" cy="-1.5" r="0.9" fill="#F6B885"/><circle cx="1.6" cy="-1" r="0.9" fill="#F6B885"/><circle cx="0" cy="1.8" r="0.9" fill="#F6B885"/>
+                </g>
+                <g class="lily l-mid" transform="translate(96, 104) scale(0.75) rotate(8)">
+                  <path d="M0,-14 Q5,-6 0,0 Q-5,-6 0,-14 M13,-4 Q5,1 0,0 Q5,-7 13,-4 M8,12 Q1,6 0,0 Q7,4 8,12 M-8,12 Q-7,4 0,0 Q-1,6 -8,12 M-13,-4 Q-5,-7 0,0 Q-5,1 -13,-4" fill="#FFFBFD" stroke="#F7B2CC" stroke-width="1.2"/>
+                  <circle cx="0" cy="0" r="3" fill="#FAD6E5"/>
+                </g>
+              </svg>
+            </div>
           </div>
           <div class="letter-body-text" id="letter-body"></div>
         </div>
