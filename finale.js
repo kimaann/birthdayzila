@@ -3,7 +3,7 @@ const PAGE_TITLE = "A Little Video For You 🩷";
 const FINALE_TEXT = "Happy Birthday, Zila! 🧸🩷";
 
 const SHARE_AGE = "22";
-const SHARE_TITLE = "Happy Birthday\nto Me";
+const SHARE_TITLE = "Happy Birthday\nZila";
 const SHARE_STICKER_SRC = "./assets/photos/zila-sticker.png";
 const SHARE_COVER_SRC = "./assets/photos/supernatural-cover.jpg"; // Optional spinning circle image; falls back cleanly to pastel vinyl disc
 const SHARE_SONG_SRC = "./assets/audio/supernatural.mp3"; // Optional audio for live popup preview only
@@ -596,10 +596,10 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
       g.fillText(ln, CW / 2, 1020 + idx * 124);
     });
 
-    // Bottom info row: Age + Now Playing
+    // Bottom info row: Now Turning + Now Playing
     g.fillStyle = '#B46A87';
     g.font = '700 32px Quicksand, sans-serif';
-    g.fillText('Age', 270, 1320);
+    g.fillText('Now Turning', 270, 1320);
     g.fillText('Now Playing', 710, 1320);
 
     g.fillStyle = '#7D3453';
