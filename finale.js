@@ -2,6 +2,15 @@ const YOUTUBE_URL = "https://youtu.be/AizKUNPU1CM"; // Supports youtu.be, watch?
 const PAGE_TITLE = "A Little Video For You 🩷";
 const FINALE_TEXT = "Happy Birthday, Zila! 🧸🩷";
 
+const SHARE_AGE = "22";
+const SHARE_TITLE = "Happy Birthday\nto Me";
+const SHARE_STICKER_SRC = "./assets/photos/zila-sticker.png";
+const SHARE_COVER_SRC = "./assets/photos/supernatural-cover.jpg"; // Optional spinning circle image; falls back cleanly to pastel vinyl disc
+const SHARE_SONG_SRC = "./assets/audio/supernatural.mp3"; // Optional audio for live popup preview only
+const SHARE_SONG_START = 0; // Set to 24 if using full song instead of pre-trimmed 0:24-0:56 clip
+const SHARE_SONG_END = 32; // Set to 56 if using full song
+const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text here only if wanted later
+
 (() => {
   const pageTitle = document.getElementById('page-title');
   const finaleText = document.getElementById('finale-text');
@@ -218,4 +227,474 @@ const FINALE_TEXT = "Happy Birthday, Zila! 🧸🩷";
 
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
+
+  // --- IG Story Share Card Pop-up & 1080x1920 Canvas Export ---
+  const btnOpenShare = document.getElementById('btn-open-share');
+  const shareModal = document.getElementById('share-modal');
+  const shareBackdrop = document.getElementById('share-backdrop');
+  const btnCloseShare = document.getElementById('btn-close-share');
+  const storyCard = document.getElementById('story-card');
+  const storyPhotoStage = document.getElementById('story-photo-stage');
+  const storyPhotoCircle = document.getElementById('story-photo-circle');
+  const storyPhotoImg = document.getElementById('story-photo-img');
+  const storyPhotoPlaceholder = document.getElementById('story-photo-placeholder');
+  const storyHatWrap = document.getElementById('story-hat-wrap');
+  const hatSvg = document.getElementById('hat-svg');
+  const storyHeadline = document.getElementById('story-headline');
+  const storyAgeVal = document.getElementById('story-age-val');
+  const storySticker = document.getElementById('story-sticker');
+  const musicPill = document.getElementById('music-pill');
+  const musicDisc = document.getElementById('music-disc');
+  const musicCoverImg = document.getElementById('music-cover-img');
+  const vinylSvg = document.getElementById('vinyl-svg');
+  const musicLabel = document.getElementById('music-label');
+
+  const fileInput = document.getElementById('share-file-input');
+  const btnUploadPhoto = document.getElementById('btn-upload-photo');
+  const btnToggleHat = document.getElementById('btn-toggle-hat');
+  const btnResetShare = document.getElementById('btn-reset-share');
+  const zoomRange = document.getElementById('zoom-range');
+  const hatScaleRange = document.getElementById('hat-scale-range');
+  const hatRotRange = document.getElementById('hat-rot-range');
+  const btnShareIg = document.getElementById('btn-share-ig');
+  const btnSaveImg = document.getElementById('btn-save-img');
+
+  if (!shareModal || !storyCard) return;
+
+  storyAgeVal.textContent = SHARE_AGE;
+  storyHeadline.innerHTML = SHARE_TITLE.replace(/\n/g, '<br>');
+  if (SHARE_SONG_LABEL) {
+    musicLabel.textContent = SHARE_SONG_LABEL;
+    musicLabel.hidden = false;
+  }
+  if (SHARE_STICKER_SRC) storySticker.src = SHARE_STICKER_SRC;
+  if (SHARE_COVER_SRC) {
+    musicCoverImg.src = SHARE_COVER_SRC;
+    musicCoverImg.onload = () => {
+      musicCoverImg.hidden = false;
+      vinylSvg.style.display = 'none';
+    };
+  }
+
+  let uploadedImg = null;
+  let photoZoom = 1;
+  let photoX = 0;
+  let photoY = 0;
+  let hatVisible = false;
+  let hatX = 0;
+  let hatY = -92;
+  let hatScale = 1;
+  let hatRot = -8;
+  let songAudio = null;
+  let songSpinning = false;
+
+  function applyPhotoTransform() {
+    if (!uploadedImg) return;
+    const diam = storyPhotoCircle.clientWidth || 180;
+    const ratio = uploadedImg.naturalWidth / uploadedImg.naturalHeight;
+    let w = diam;
+    let h = diam;
+    if (ratio > 1) w = diam * ratio;
+    else h = diam / ratio;
+    storyPhotoImg.style.width = `${w}px`;
+    storyPhotoImg.style.height = `${h}px`;
+    storyPhotoImg.style.transform = `translate3d(${photoX}px, ${photoY}px, 0) scale(${photoZoom})`;
+  }
+
+  function applyHatTransform() {
+    storyHatWrap.hidden = !hatVisible;
+    btnToggleHat.textContent = hatVisible ? 'Hide Hat' : 'Show Hat';
+    storyHatWrap.style.transform = `translate3d(${hatX}px, ${hatY}px, 0) rotate(${hatRot}deg) scale(${hatScale})`;
+  }
+
+  function resetShareState() {
+    photoZoom = 1;
+    photoX = 0;
+    photoY = 0;
+    hatX = 0;
+    hatY = -(storyPhotoStage.clientWidth || 180) * 0.48;
+    hatScale = 1;
+    hatRot = -8;
+    zoomRange.value = '1';
+    hatScaleRange.value = '1';
+    hatRotRange.value = '-8';
+    applyPhotoTransform();
+    applyHatTransform();
+  }
+
+  function stopSongPreview() {
+    songSpinning = false;
+    musicDisc.classList.remove('is-spinning');
+    if (songAudio) {
+      try { songAudio.pause(); } catch (_) {}
+    }
+  }
+
+  function openShareModal() {
+    if (player && playerReady && isPlaying) player.pauseVideo();
+    window.SFX?.click?.();
+    shareModal.hidden = false;
+    if (hatY === -92 && storyPhotoStage.clientWidth) {
+      hatY = -storyPhotoStage.clientWidth * 0.48;
+    }
+    applyPhotoTransform();
+    applyHatTransform();
+  }
+
+  function closeShareModal() {
+    stopSongPreview();
+    shareModal.hidden = true;
+  }
+
+  btnOpenShare?.addEventListener('click', openShareModal);
+  btnCloseShare?.addEventListener('click', closeShareModal);
+  shareBackdrop?.addEventListener('click', closeShareModal);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !shareModal.hidden) closeShareModal();
+  });
+
+  // Upload photo
+  btnUploadPhoto.addEventListener('click', () => fileInput.click());
+  storyPhotoCircle.addEventListener('click', () => {
+    if (!uploadedImg) fileInput.click();
+  });
+
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      uploadedImg = img;
+      storyPhotoImg.src = url;
+      storyPhotoImg.hidden = false;
+      storyPhotoPlaceholder.hidden = true;
+      photoZoom = 1;
+      photoX = 0;
+      photoY = 0;
+      zoomRange.value = '1';
+      hatVisible = true;
+      hatX = 0;
+      hatY = -(storyPhotoStage.clientWidth || 180) * 0.48;
+      applyPhotoTransform();
+      applyHatTransform();
+    };
+    img.src = url;
+  });
+
+  // Drag photo pan
+  let dragTarget = null;
+  let startPX = 0;
+  let startPY = 0;
+  let baseX = 0;
+  let baseY = 0;
+
+  storyPhotoCircle.addEventListener('pointerdown', (e) => {
+    if (!uploadedImg) return;
+    e.preventDefault();
+    dragTarget = 'photo';
+    startPX = e.clientX;
+    startPY = e.clientY;
+    baseX = photoX;
+    baseY = photoY;
+    storyPhotoCircle.setPointerCapture(e.pointerId);
+  });
+
+  storyHatWrap.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dragTarget = 'hat';
+    startPX = e.clientX;
+    startPY = e.clientY;
+    baseX = hatX;
+    baseY = hatY;
+    storyHatWrap.setPointerCapture(e.pointerId);
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!dragTarget) return;
+    const dx = e.clientX - startPX;
+    const dy = e.clientY - startPY;
+    if (dragTarget === 'photo') {
+      photoX = baseX + dx;
+      photoY = baseY + dy;
+      applyPhotoTransform();
+    } else if (dragTarget === 'hat') {
+      hatX = baseX + dx;
+      hatY = baseY + dy;
+      applyHatTransform();
+    }
+  });
+
+  const endDrag = () => { dragTarget = null; };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  zoomRange.addEventListener('input', () => {
+    photoZoom = Number(zoomRange.value);
+    applyPhotoTransform();
+  });
+
+  hatScaleRange.addEventListener('input', () => {
+    hatScale = Number(hatScaleRange.value);
+    applyHatTransform();
+  });
+
+  hatRotRange.addEventListener('input', () => {
+    hatRot = Number(hatRotRange.value);
+    applyHatTransform();
+  });
+
+  btnToggleHat.addEventListener('click', () => {
+    hatVisible = !hatVisible;
+    applyHatTransform();
+  });
+
+  btnResetShare.addEventListener('click', resetShareState);
+
+  // Song preview toggle
+  musicPill.addEventListener('click', () => {
+    if (songSpinning) {
+      stopSongPreview();
+      return;
+    }
+    songSpinning = true;
+    musicDisc.classList.add('is-spinning');
+    if (SHARE_SONG_SRC) {
+      if (!songAudio) {
+        songAudio = new Audio(SHARE_SONG_SRC);
+        songAudio.addEventListener('timeupdate', () => {
+          if (SHARE_SONG_END > SHARE_SONG_START && songAudio.currentTime >= SHARE_SONG_END) {
+            songAudio.currentTime = SHARE_SONG_START;
+          }
+        });
+        songAudio.addEventListener('ended', stopSongPreview);
+      }
+      try {
+        songAudio.currentTime = SHARE_SONG_START;
+        songAudio.play().catch(() => {});
+      } catch (_) {}
+    }
+  });
+
+  // Render 1080x1920 PNG via native Canvas
+  async function renderStoryBlob() {
+    if (document.fonts?.ready) await document.fonts.ready;
+
+    const CW = 1080;
+    const CH = 1920;
+    const out = document.createElement('canvas');
+    out.width = CW;
+    out.height = CH;
+    const g = out.getContext('2d');
+
+    // Background gradient
+    const bg = g.createLinearGradient(0, 0, 0, CH);
+    bg.addColorStop(0, '#FFFBFD');
+    bg.addColorStop(0.52, '#FFEAF2');
+    bg.addColorStop(1, '#FAD6E5');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, CW, CH);
+
+    // Diffused layered radial aura
+    const auras = [
+      [540, 538, 520, 'rgba(247, 178, 204, 0.52)'],
+      [324, 650, 440, 'rgba(255, 224, 212, 0.6)'],
+      [778, 614, 440, 'rgba(233, 212, 248, 0.5)'],
+      [540, 384, 380, 'rgba(255, 251, 240, 0.65)']
+    ];
+    for (const [ax, ay, ar, col] of auras) {
+      const rg = g.createRadialGradient(ax, ay, 0, ax, ay, ar);
+      rg.addColorStop(0, col);
+      rg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = rg;
+      g.fillRect(0, 0, CW, CH);
+    }
+
+    // Circular photo stage
+    const scaleFactor = CW / (storyCard.clientWidth || 310);
+    const cx = 540;
+    const cy = 520;
+    const rad = 320;
+
+    g.save();
+    g.shadowColor = 'rgba(229, 107, 154, 0.28)';
+    g.shadowBlur = 40;
+    g.shadowOffsetY = 16;
+    g.fillStyle = 'rgba(255, 255, 255, 0.72)';
+    g.beginPath();
+    g.arc(cx, cy, rad, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+
+    if (uploadedImg) {
+      g.save();
+      g.beginPath();
+      g.arc(cx, cy, rad - 8, 0, Math.PI * 2);
+      g.clip();
+      const ratio = uploadedImg.naturalWidth / uploadedImg.naturalHeight;
+      const diam = rad * 2;
+      let dw = diam;
+      let dh = diam;
+      if (ratio > 1) dw = diam * ratio;
+      else dh = diam / ratio;
+      g.translate(cx + photoX * scaleFactor, cy + photoY * scaleFactor);
+      g.scale(photoZoom, photoZoom);
+      g.drawImage(uploadedImg, -dw / 2, -dh / 2, dw, dh);
+      g.restore();
+    }
+
+    g.strokeStyle = '#FFFFFF';
+    g.lineWidth = 14;
+    g.beginPath();
+    g.arc(cx, cy, rad, 0, Math.PI * 2);
+    g.stroke();
+
+    // Unclipped draggable birthday hat SVG
+    if (hatVisible && hatSvg) {
+      const svgStr = new XMLSerializer().serializeToString(hatSvg);
+      const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const svgUrl = URL.createObjectURL(svgBlob);
+      await new Promise((res) => {
+        const hi = new Image();
+        hi.onload = () => {
+          const hw = 282 * hatScale;
+          const hh = hw * (116 / 120);
+          g.save();
+          g.translate(cx + hatX * scaleFactor, cy + hatY * scaleFactor);
+          g.rotate((hatRot * Math.PI) / 180);
+          g.drawImage(hi, -hw / 2, -hh / 2, hw, hh);
+          g.restore();
+          URL.revokeObjectURL(svgUrl);
+          res();
+        };
+        hi.onerror = () => { URL.revokeObjectURL(svgUrl); res(); };
+        hi.src = svgUrl;
+      });
+    }
+
+    // Headline
+    g.fillStyle = '#7D3453';
+    g.textAlign = 'center';
+    g.font = '126px "Great Vibes", cursive';
+    const lines = SHARE_TITLE.split('\n');
+    lines.forEach((ln, idx) => {
+      g.fillText(ln, CW / 2, 1020 + idx * 124);
+    });
+
+    // Bottom info row: Age + Now Playing
+    g.fillStyle = '#B46A87';
+    g.font = '700 32px Quicksand, sans-serif';
+    g.fillText('Age', 270, 1320);
+    g.fillText('Now Playing', 710, 1320);
+
+    g.fillStyle = '#7D3453';
+    g.font = '700 84px Quicksand, sans-serif';
+    g.fillText(SHARE_AGE, 270, 1412);
+
+    // Music Pill
+    const px = 450;
+    const py = 1344;
+    const pw = 520;
+    const ph = 118;
+    g.save();
+    g.shadowColor = 'rgba(229, 107, 154, 0.24)';
+    g.shadowBlur = 24;
+    g.shadowOffsetY = 10;
+    g.fillStyle = 'rgba(255, 255, 255, 0.94)';
+    g.beginPath();
+    g.roundRect(px, py, pw, ph, ph / 2);
+    g.fill();
+    g.restore();
+
+    // Disc inside pill
+    const dcx = px + 62;
+    const dcy = py + ph / 2;
+    const dr = 42;
+    g.save();
+    g.beginPath();
+    g.arc(dcx, dcy, dr, 0, Math.PI * 2);
+    g.clip();
+    if (musicCoverImg.complete && musicCoverImg.naturalWidth > 0 && !musicCoverImg.hidden) {
+      g.drawImage(musicCoverImg, dcx - dr, dcy - dr, dr * 2, dr * 2);
+    } else {
+      g.fillStyle = '#FAD6E5';
+      g.fillRect(dcx - dr, dcy - dr, dr * 2, dr * 2);
+      g.fillStyle = '#F28BB2';
+      g.beginPath();
+      g.arc(dcx, dcy, 16, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.restore();
+    g.strokeStyle = '#F7B2CC';
+    g.lineWidth = 3;
+    g.beginPath();
+    g.arc(dcx, dcy, dr, 0, Math.PI * 2);
+    g.stroke();
+
+    if (SHARE_SONG_LABEL) {
+      g.fillStyle = '#7D3453';
+      g.textAlign = 'left';
+      g.font = '700 28px Quicksand, sans-serif';
+      g.fillText(SHARE_SONG_LABEL, dcx + 60, dcy + 10);
+    }
+
+    // Pause || & Play triangle icons
+    g.fillStyle = '#E56B9A';
+    const ix = px + pw - 96;
+    g.fillRect(ix, dcy - 14, 7, 28);
+    g.fillRect(ix + 14, dcy - 14, 7, 28);
+    g.beginPath();
+    g.moveTo(ix + 40, dcy - 15);
+    g.lineTo(ix + 64, dcy);
+    g.lineTo(ix + 40, dcy + 15);
+    g.closePath();
+    g.fill();
+
+    // Bottom-left corner sticker
+    if (storySticker.complete && storySticker.naturalWidth > 0 && storySticker.style.display !== 'none') {
+      const sw = 250;
+      const sh = sw * (storySticker.naturalHeight / storySticker.naturalWidth);
+      g.save();
+      g.shadowColor = 'rgba(229, 107, 154, 0.4)';
+      g.shadowBlur = 18;
+      g.shadowOffsetY = 6;
+      g.drawImage(storySticker, 64, CH - sh - 72, sw, sh);
+      g.restore();
+    }
+
+    return new Promise((resolve) => out.toBlob(resolve, 'image/png'));
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  btnSaveImg.addEventListener('click', async () => {
+    const blob = await renderStoryBlob();
+    if (blob) downloadBlob(blob, `zila-birthday-${SHARE_AGE}.png`);
+  });
+
+  btnShareIg.addEventListener('click', async () => {
+    const blob = await renderStoryBlob();
+    if (!blob) return;
+    const filename = `zila-birthday-${SHARE_AGE}.png`;
+    const file = new File([blob], filename, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: "Zila's Birthday" });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    downloadBlob(blob, filename);
+  });
 })();
