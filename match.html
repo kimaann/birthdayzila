@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Match the cards — Zila's Birthday Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./match.css">
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="bg-decor" aria-hidden="true">
+    <div class="lace-frame"></div>
+  </div>
+
+  <a href="./index.html" class="home-link">← Home</a>
+
+  <main class="page">
+    <header class="page-header">
+      <h1 class="page-title">Match the cards</h1>
+      <p class="status-pill" id="status-text" aria-live="polite">Memorize them~</p>
+    </header>
+
+    <section class="match-stage" aria-label="Memory card game">
+      <img src="./assets/teddy.svg" alt="" class="corner-char c-tl" aria-hidden="true" draggable="false">
+      <img src="./assets/doll.svg" alt="" class="corner-char c-tr" aria-hidden="true" draggable="false">
+
+      <div class="board" id="board" role="grid" aria-label="Memory cards"></div>
+
+      <img src="./assets/doll.svg" alt="" class="corner-char c-bl" aria-hidden="true" draggable="false">
+      <img src="./assets/teddy.svg" alt="" class="corner-char c-br" aria-hidden="true" draggable="false">
+    </section>
+  </main>
+
+  <div class="overlay" id="win-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="overlay-card">
+      <div class="overlay-ribbon">🎀🩷🎀</div>
+      <h2 class="overlay-title" id="win-title">Yay, you matched them all! 🩷</h2>
+      <p class="overlay-sub">Sweet memories, perfectly paired!</p>
+      <div class="overlay-actions">
+        <button type="button" class="action-btn primary" id="btn-play-again">Play Again</button>
+        <!-- Update href when next page is ready -->
+        <a href="./next.html" class="action-btn secondary">Next →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./match.js"></script>
+</body>
+</html>

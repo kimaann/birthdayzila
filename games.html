@@ -3,27 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zila's Birthday Games</title>
+  <title>Take the doll — Zila's Birthday Games</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./games.css">
 </head>
-<body class="games-page">
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
   <div class="bg-decor" aria-hidden="true">
     <div class="lace-frame"></div>
   </div>
 
-  <main class="games-card">
-    <h1 class="games-title">Zila's Birthday Games</h1>
-    <p class="games-subtitle">Sweet little birthday mini-games are being wrapped with pink ribbons. Check back soon! 🎀🩷</p>
+  <a href="./index.html" class="home-link">← Home</a>
 
-    <!-- GAMES_HOOK -->
+  <main class="page">
+    <header class="page-header">
+      <h1 class="page-title">Take the doll</h1>
+    </header>
 
-    <a href="./index.html" class="play-btn back-btn">
-      <span class="css-bow" aria-hidden="true"><i></i></span>
-      <span class="btn-label">Back Home</span>
-    </a>
+    <section class="game-stage" aria-label="Claw machine game and photo gallery">
+      <div class="machine-wrap">
+        <div class="cabinet">
+          <div class="cabinet-top">
+            <span class="cabinet-badge">🎀 Zila's Plushies 🎀</span>
+          </div>
+
+          <div class="glass-window">
+            <canvas id="claw-canvas" aria-label="Pastel claw machine"></canvas>
+          </div>
+
+          <div class="cabinet-panel">
+            <div class="joystick-area" aria-hidden="true">
+              <div class="joystick-base"></div>
+              <div class="joystick-stick" id="joystick-stick">
+                <span class="joystick-ball"></span>
+              </div>
+            </div>
+
+            <div class="controls" role="group" aria-label="Claw machine controls">
+              <button type="button" class="ctrl-btn" id="btn-left" aria-label="Move claw left">◀</button>
+              <button type="button" class="ctrl-btn ctrl-drop" id="btn-drop">DROP</button>
+              <button type="button" class="ctrl-btn" id="btn-right" aria-label="Move claw right">▶</button>
+            </div>
+
+            <div class="prize-chute" aria-hidden="true">
+              <div class="chute-flap"></div>
+              <span class="chute-label">PRIZE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-label="Doll collection progress">
+          <div class="progress-pill">
+            <div class="progress-fill" id="progress-fill"></div>
+            <span class="progress-text" id="progress-text">0% · 0/10</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="polaroid-strip" id="polaroid-strip" aria-label="Unlocked birthday photos">
+        <div class="polaroid-track" id="polaroid-track">
+          <figure class="polaroid p1" data-photo="0">
+            <span class="tape"></span>
+            <div class="polaroid-media">
+              <img src="./assets/photos/photo1.jpg" alt="Birthday memory 1" loading="lazy" onerror="this.closest('.polaroid-media').classList.add('is-fallback')">
+              <div class="photo-fallback"><span class="fb-icon">🧸</span><span class="fb-name">photo1.jpg</span></div>
+            </div>
+          </figure>
+
+          <figure class="polaroid p2" data-photo="1">
+            <span class="tape"></span>
+            <div class="polaroid-media">
+              <img src="./assets/photos/photo2.jpg" alt="Birthday memory 2" loading="lazy" onerror="this.closest('.polaroid-media').classList.add('is-fallback')">
+              <div class="photo-fallback"><span class="fb-icon">🎀</span><span class="fb-name">photo2.jpg</span></div>
+            </div>
+          </figure>
+
+          <figure class="polaroid p3" data-photo="2">
+            <span class="tape"></span>
+            <div class="polaroid-media">
+              <img src="./assets/photos/photo3.jpg" alt="Birthday memory 3" loading="lazy" onerror="this.closest('.polaroid-media').classList.add('is-fallback')">
+              <div class="photo-fallback"><span class="fb-icon">🩷</span><span class="fb-name">photo3.jpg</span></div>
+            </div>
+          </figure>
+
+          <figure class="polaroid p4" data-photo="3">
+            <span class="tape"></span>
+            <div class="polaroid-media">
+              <img src="./assets/photos/photo4.jpg" alt="Birthday memory 4" loading="lazy" onerror="this.closest('.polaroid-media').classList.add('is-fallback')">
+              <div class="photo-fallback"><span class="fb-icon">✨</span><span class="fb-name">photo4.jpg</span></div>
+            </div>
+          </figure>
+
+          <figure class="polaroid p5" data-photo="4">
+            <span class="tape"></span>
+            <div class="polaroid-media">
+              <img src="./assets/photos/photo5.jpg" alt="Birthday memory 5" loading="lazy" onerror="this.closest('.polaroid-media').classList.add('is-fallback')">
+              <div class="photo-fallback"><span class="fb-icon">🌸</span><span class="fb-name">photo5.jpg</span></div>
+            </div>
+          </figure>
+
+          <figure class="polaroid p6" data-photo="5">
+            <span class="tape"></span>
+            <div class="polaroid-media">
+              <img src="./assets/photos/photo6.jpg" alt="Birthday memory 6" loading="lazy" onerror="this.closest('.polaroid-media').classList.add('is-fallback')">
+              <div class="photo-fallback"><span class="fb-icon">🍰</span><span class="fb-name">photo6.jpg</span></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <div class="overlay" id="win-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="overlay-card">
+      <div class="overlay-ribbon">🎀🩷🎀</div>
+      <h2 class="overlay-title" id="win-title">Yay, you got all 10 dolls! 🧸🩷</h2>
+      <p class="overlay-sub">All your birthday Polaroids are unlocked!</p>
+      <div class="overlay-actions">
+        <button type="button" class="action-btn primary" id="btn-play-again">Play Again</button>
+        <a href="./index.html" class="action-btn secondary">Back to Home</a>
+        <a href="./match.html" class="action-btn primary">Next Game →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./games.js"></script>
 </body>
 </html>
