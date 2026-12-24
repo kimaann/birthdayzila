@@ -1,0 +1,47 @@
+<!-- Swap this SVG with a custom doll PNG in index.html anytime -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 240" width="220" height="240" role="img" aria-label="Pastel doll in pink and white ruffled dress">
+  <defs>
+    <linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAD6E5"/>
+      <stop offset="100%" stop-color="#F28BB2"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A6607C"/>
+      <stop offset="100%" stop-color="#7D3453"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back Hair -->
+  <ellipse cx="110" cy="96" rx="52" ry="54" fill="url(#hairGrad)"/>
+
+  <!-- Arms & Legs -->
+  <rect x="64" y="138" width="14" height="36" rx="7" transform="rotate(20 71 144)" fill="#FFE6DD"/>
+  <rect x="142" y="138" width="14" height="36" rx="7" transform="rotate(-20 149 144)" fill="#FFE6DD"/>
+  <rect x="90" y="192" width="12" height="26" rx="6" fill="#FFE6DD"/>
+  <rect x="118" y="192" width="12" height="26" rx="6" fill="#FFE6DD"/>
+  <ellipse cx="96" cy="219" rx="10" ry="6" fill="#F28BB2"/>
+  <ellipse cx="124" cy="219" rx="10" ry="6" fill="#F28BB2"/>
+
+  <!-- Ruffled Pink & White Dress -->
+  <path d="M84 132 L136 132 L162 194 Q110 208 58 194 Z" fill="url(#dressGrad)" stroke="#FFFFFF" stroke-width="2.5"/>
+  <path d="M58 194 Q71 206 84 196 Q97 208 110 197 Q123 208 136 196 Q149 206 162 194" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="110" cy="142" rx="22" ry="8" fill="#FFFFFF" opacity="0.75"/>
+
+  <!-- Head & Bangs -->
+  <circle cx="110" cy="92" r="42" fill="#FFE6DD"/>
+  <path d="M68 86 Q88 52 110 66 Q132 52 152 86 Q132 72 110 76 Q88 72 68 86 Z" fill="url(#hairGrad)"/>
+
+  <!-- Face -->
+  <circle cx="94" cy="96" r="4.5" fill="#7D3453"/>
+  <circle cx="92.5" cy="94.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="126" cy="96" r="4.5" fill="#7D3453"/>
+  <circle cx="124.5" cy="94.5" r="1.5" fill="#FFFFFF"/>
+  <ellipse cx="82" cy="107" rx="8" ry="4.5" fill="#F7B2CC" opacity="0.75"/>
+  <ellipse cx="138" cy="107" rx="8" ry="4.5" fill="#F7B2CC" opacity="0.75"/>
+  <path d="M104 111 Q110 117 116 111" fill="none" stroke="#E56B9A" stroke-width="2.3" stroke-linecap="round"/>
+
+  <!-- Hair Bow -->
+  <path d="M110 50 L88 38 Q82 49 88 60 Z" fill="#F7B2CC" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M110 50 L132 38 Q138 49 132 60 Z" fill="#F7B2CC" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="110" cy="50" r="6" fill="#E56B9A" stroke="#FFFFFF" stroke-width="2"/>
+</svg>

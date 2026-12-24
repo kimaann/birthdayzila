@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Zila 🧸🩷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="bg-decor" aria-hidden="true">
+    <div class="lace-frame"></div>
+    <span class="float-deco d1">🎀</span>
+    <span class="float-deco d2">🩷</span>
+    <span class="float-deco d3">✨</span>
+    <span class="float-deco d4">🎀</span>
+    <span class="float-deco d5">🩷</span>
+    <span class="float-deco d6">✨</span>
+  </div>
+
+  <main class="stage">
+    <!-- Swap ./assets/teddy.svg with a PNG (e.g. ./assets/teddy.png) if desired -->
+    <figure class="char char-left" data-parallax="14">
+      <img src="./assets/teddy.svg" alt="Cute pastel teddy bear with pink bow" draggable="false">
+    </figure>
+
+    <section class="hero" data-parallax="6">
+      <h1 class="title">
+        <span class="title-top">Happy Birthday</span>
+        <span class="title-name">Zila 🧸🩷</span>
+      </h1>
+
+      <a href="./games.html" id="play-btn" class="play-btn">
+        <span class="css-bow" aria-hidden="true"><i></i></span>
+        <span class="btn-label">Play Here</span>
+      </a>
+    </section>
+
+    <!-- Swap ./assets/doll.svg with a PNG (e.g. ./assets/doll.png) if desired -->
+    <figure class="char char-right" data-parallax="-14">
+      <img src="./assets/doll.svg" alt="Cute pastel doll in pink-white ruffled dress" draggable="false">
+    </figure>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

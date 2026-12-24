@@ -1,0 +1,50 @@
+<!-- Swap this SVG with a custom teddy PNG in index.html anytime -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 240" width="220" height="240" role="img" aria-label="Pastel teddy bear with pink bow">
+  <defs>
+    <radialGradient id="fur" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFF7F2"/>
+      <stop offset="100%" stop-color="#F6DFD3"/>
+    </radialGradient>
+    <linearGradient id="bowGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7B2CC"/>
+      <stop offset="100%" stop-color="#E56B9A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ears -->
+  <circle cx="58" cy="60" r="24" fill="url(#fur)" stroke="#EBC4B4" stroke-width="2.5"/>
+  <circle cx="58" cy="62" r="13" fill="#FAD6E5"/>
+  <circle cx="162" cy="60" r="24" fill="url(#fur)" stroke="#EBC4B4" stroke-width="2.5"/>
+  <circle cx="162" cy="62" r="13" fill="#FAD6E5"/>
+
+  <!-- Body & Arms -->
+  <ellipse cx="110" cy="174" rx="52" ry="48" fill="url(#fur)" stroke="#EBC4B4" stroke-width="2.5"/>
+  <ellipse cx="110" cy="178" rx="30" ry="30" fill="#FFEAF2"/>
+  <ellipse cx="56" cy="166" rx="18" ry="28" transform="rotate(24 56 166)" fill="url(#fur)" stroke="#EBC4B4" stroke-width="2.5"/>
+  <ellipse cx="164" cy="166" rx="18" ry="28" transform="rotate(-24 164 166)" fill="url(#fur)" stroke="#EBC4B4" stroke-width="2.5"/>
+
+  <!-- Feet -->
+  <ellipse cx="76" cy="214" rx="22" ry="16" fill="url(#fur)" stroke="#EBC4B4" stroke-width="2.5"/>
+  <ellipse cx="76" cy="215" rx="12" ry="8" fill="#FAD6E5"/>
+  <ellipse cx="144" cy="214" rx="22" ry="16" fill="url(#fur)" stroke="#EBC4B4" stroke-width="2.5"/>
+  <ellipse cx="144" cy="215" rx="12" ry="8" fill="#FAD6E5"/>
+
+  <!-- Head -->
+  <ellipse cx="110" cy="100" rx="58" ry="50" fill="url(#fur)" stroke="#EBC4B4" stroke-width="2.5"/>
+  <ellipse cx="110" cy="113" rx="22" ry="16" fill="#FFFBFD"/>
+
+  <!-- Eyes, Blush, Nose, Smile -->
+  <circle cx="87" cy="94" r="5" fill="#7D3453"/>
+  <circle cx="85" cy="92" r="1.7" fill="#FFFFFF"/>
+  <circle cx="133" cy="94" r="5" fill="#7D3453"/>
+  <circle cx="131" cy="92" r="1.7" fill="#FFFFFF"/>
+  <ellipse cx="74" cy="108" rx="9" ry="5" fill="#F7B2CC" opacity="0.7"/>
+  <ellipse cx="146" cy="108" rx="9" ry="5" fill="#F7B2CC" opacity="0.7"/>
+  <ellipse cx="110" cy="106" rx="6.5" ry="4.5" fill="#E56B9A"/>
+  <path d="M103 115 Q110 122 117 115" fill="none" stroke="#7D3453" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Pink Neck Bow -->
+  <path d="M110 144 L86 134 Q80 145 86 156 Z" fill="url(#bowGrad)" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M110 144 L134 134 Q140 145 134 156 Z" fill="url(#bowGrad)" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="110" cy="144" r="6.5" fill="#F28BB2" stroke="#FFFFFF" stroke-width="2"/>
+</svg>
