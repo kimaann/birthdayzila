@@ -373,9 +373,9 @@ html, body {
 
 .stationery-bow {
   position: absolute;
-  top: -14px;
-  right: 20px;
-  font-size: 1.7rem;
+  top: -12px;
+  left: 20px;
+  font-size: 1.6rem;
 }
 
 .stationery-inner {
@@ -387,6 +387,15 @@ html, body {
   gap: 12px;
 }
 
+.letter-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-top: 6px;
+}
+
 .letter-greeting {
   font-family: 'Great Vibes', cursive;
   font-size: 2rem;
@@ -394,10 +403,66 @@ html, body {
   color: var(--pink-deep);
 }
 
+.letter-polaroid {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(72px, 21vw, 108px);
+  padding: 4px 4px 10px;
+  background: var(--white);
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgba(229, 107, 154, 0.24);
+  transform: rotate(5deg);
+  margin-right: 4px;
+}
+
+.polaroid-tape {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 28px;
+  height: 10px;
+  background: rgba(247, 178, 204, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.polaroid-frame {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #FFEAF2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.polaroid-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.polaroid-fallback {
+  display: none;
+  font-size: 1.5rem;
+}
+
+.letter-polaroid.is-fallback img { display: none; }
+.letter-polaroid.is-fallback .polaroid-fallback { display: block; }
+
 .letter-scroll {
   max-height: 55vh;
   overflow-y: auto;
+  overflow-x: hidden;
   padding-right: 8px;
+}
+
+.letter-body-text {
   font-size: 0.98rem;
   line-height: 1.65;
   white-space: pre-line;

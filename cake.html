@@ -225,8 +225,19 @@
     <div class="stationery">
       <span class="stationery-bow" aria-hidden="true">🎀</span>
       <div class="stationery-inner">
-        <h2 class="letter-greeting" id="letter-greeting"></h2>
-        <div class="letter-scroll" id="letter-body"></div>
+        <div class="letter-scroll" id="letter-scroll">
+          <div class="letter-header">
+            <h2 class="letter-greeting" id="letter-greeting"></h2>
+            <figure class="letter-polaroid" id="letter-polaroid">
+              <span class="polaroid-tape" aria-hidden="true"></span>
+              <div class="polaroid-frame">
+                <img id="letter-photo" alt="Zila" onerror="this.closest('.letter-polaroid').classList.add('is-fallback')">
+                <div class="polaroid-fallback" aria-hidden="true">🩷</div>
+              </div>
+            </figure>
+          </div>
+          <div class="letter-body-text" id="letter-body"></div>
+        </div>
         <p class="letter-signature" id="letter-signature"></p>
         <div class="modal-actions">
           <button type="button" class="action-btn secondary" id="btn-close">Close Letter</button>

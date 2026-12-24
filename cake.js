@@ -1,6 +1,7 @@
 // EDIT YOUR MESSAGE HERE
 const LETTER = {
   greeting: "Dear Zila,",
+  photo: "./assets/photos/zila-letter.jpg", // Swap filename here anytime
   body: "Happy birthday my love! Selamat udah mencapai umur 22 yang umurnya lebih tua dari aku 🫢 Semoga hal-hal baik selalu datang ke kamu, diberkahi selalu, dilindungi oleh Allah, dan berbakti kepada orang tua.\n\nAku mau ngucapin, makasih udah trusting me menjadi pacar kamu dan teman hidup kamu walau baru beberapa bulan deket sama kamu. Segala hal yang kamu berikan kepadaku dan sekitarmu, itu sangat berharga sayang. Aku berharap kamu selalu bisa menghadirkan itu kepadaku dan orang-orang sekitar kamu. Walau kamu ngerasa ngga ada yang kamu kasih ke orang-orang, tapi itu justru berharga buat orang lain sayang. Thank you for survive for 21 years. Kamu selalu berkembang kok saying, jangan ngerasa kalo kamu ngga berkembang yaaa🩷🩷\n\nIni aku nulis ga pakai AI ya😠 codenya pake AI, tapi ini semua made with love (anjaaayyy) Maaf yaa ngga banyak yang bisa kulakuin buat ulang tahun kamu sekarang. Love u sayanggg🩷🩷🩷",
   signature: "With Love: Rifqi"
 };
@@ -24,6 +25,8 @@ const REQUIRED_TAPS = 10;
   const backdrop = document.getElementById('modal-backdrop');
   const btnClose = document.getElementById('btn-close');
   const letterGreeting = document.getElementById('letter-greeting');
+  const letterPhoto = document.getElementById('letter-photo');
+  const letterScroll = document.getElementById('letter-scroll');
   const letterBody = document.getElementById('letter-body');
   const letterSignature = document.getElementById('letter-signature');
 
@@ -41,6 +44,7 @@ const REQUIRED_TAPS = 10;
 
   // Populate letter safely
   letterGreeting.textContent = LETTER.greeting;
+  if (letterPhoto && LETTER.photo) letterPhoto.src = LETTER.photo;
   letterBody.textContent = LETTER.body;
   letterSignature.textContent = LETTER.signature;
 
@@ -145,7 +149,7 @@ const REQUIRED_TAPS = 10;
     envelope.classList.add('is-open');
     setTimeout(() => {
       modal.hidden = false;
-      letterBody.scrollTop = 0;
+      if (letterScroll) letterScroll.scrollTop = 0;
     }, reducedMotion ? 40 : 320);
   }
 
