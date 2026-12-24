@@ -26,7 +26,7 @@ const FINALE_TEXT = "Happy Birthday, Zila! 🧸🩷";
   let rafId = null;
 
   function parseYouTubeId(url) {
-    if (!url || url === 'PASTE_YOUTUBE_UNLISTED_URL_HERE') return null;
+    if (!url || url === 'https://youtu.be/AizKUNPU1CM') return null;
     const trimmed = url.trim();
     if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) return trimmed;
     const match = trimmed.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
