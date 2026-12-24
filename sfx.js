@@ -116,10 +116,8 @@ const MASTER_VOLUME = 0.35;
     },
     clawMiss() {
       stopClawMove();
-      tone(350, 0.19, 'triangle', 0.36, 0, 290);
-      tone(350, 0.19, 'sine', 0.24, 0, 290);
-      tone(290, 0.3, 'triangle', 0.38, 0.21, 195);
-      tone(290, 0.3, 'sine', 0.26, 0.21, 195);
+      tone(520, 0.18, 'triangle', 0.36, 0, 410);
+      tone(400, 0.28, 'triangle', 0.38, 0.2, 260);
     },
     dollCatch(count = 1) {
       const root = 523.25 * Math.pow(1.045, Math.min(count, 10) - 1);

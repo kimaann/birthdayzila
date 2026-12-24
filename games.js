@@ -359,7 +359,8 @@
         window.SFX?.clawGrab();
       } else if (claw.y >= floorY) {
         claw.state = 'returning';
-        window.SFX?.clawMiss();
+        window.SFX?.stopClawMove?.();
+        window.SFX?.clawMiss?.();
       }
     } else if (claw.state === 'closing') {
       claw.prong += (0.05 - claw.prong) * 0.35;
