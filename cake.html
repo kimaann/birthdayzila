@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Birthday Surprise — Zila's Birthday</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@
         <div class="tap-pill" id="tap-pill" aria-live="polite">0 / 10</div>
 
         <div class="cake-arena" id="cake-arena">
-          <div class="cake-doily" aria-hidden="true"></div>
+          <div class="cake-shadow" aria-hidden="true"></div>
 
           <!-- Interactive Cake -->
           <button type="button" class="cake-btn" id="cake-btn" aria-label="Tap the birthday cake">
@@ -62,55 +62,151 @@
               </div>
             </div>
 
-            <!-- Lower Jagged Cake Base -->
-            <svg class="cake-base" viewBox="0 0 240 130" aria-hidden="true">
-              <ellipse cx="120" cy="116" rx="102" ry="12" fill="#FFFFFF" stroke="#F7B2CC" stroke-width="2"/>
-              <path d="M36,52 L48,40 L64,54 L82,38 L100,53 L120,37 L140,53 L158,38 L176,54 L192,40 L204,52 L204,108 Q120,124 36,108 Z" fill="#FAD6E5" stroke="#FFFFFF" stroke-width="2.5"/>
-              <path d="M36,80 Q120,94 204,80 L204,88 Q120,102 36,88 Z" fill="#FFFBFD" opacity="0.85"/>
-              <!-- Base cracks -->
-              <g class="crack-group c-lvl1" stroke="#7D3453" stroke-width="2" fill="none" stroke-linecap="round">
-                <path d="M72,62 L78,76 L73,88"/>
-                <path d="M166,58 L160,72 L168,84"/>
+            <!-- Unified Cake SVG (Pedestal + Jagged Base + Lid + Grounded Candle) -->
+            <svg class="cake-svg" viewBox="0 -45 320 310" aria-hidden="true">
+              <defs>
+                <linearGradient id="spongeGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#F7B2CC"/>
+                  <stop offset="28%" stop-color="#FAD6E5"/>
+                  <stop offset="72%" stop-color="#FFEAF2"/>
+                  <stop offset="100%" stop-color="#F28BB2"/>
+                </linearGradient>
+                <linearGradient id="creamGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFBFD"/>
+                  <stop offset="100%" stop-color="#FFF5EE"/>
+                </linearGradient>
+                <linearGradient id="standGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FAD6E5"/>
+                  <stop offset="35%" stop-color="#FFFFFF"/>
+                  <stop offset="75%" stop-color="#FFFBFD"/>
+                  <stop offset="100%" stop-color="#F7B2CC"/>
+                </linearGradient>
+                <radialGradient id="plateGrad" cx="50%" cy="40%" r="55%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="80%" stop-color="#FFEAF2"/>
+                  <stop offset="100%" stop-color="#F7B2CC"/>
+                </radialGradient>
+                <linearGradient id="dripGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFBFD"/>
+                  <stop offset="100%" stop-color="#FFF5EE"/>
+                </linearGradient>
+                <linearGradient id="berryGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F78DA7"/>
+                  <stop offset="100%" stop-color="#E86888"/>
+                </linearGradient>
+                <linearGradient id="bowSilk" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FAD6E5"/>
+                  <stop offset="55%" stop-color="#F28BB2"/>
+                  <stop offset="100%" stop-color="#E56B9A"/>
+                </linearGradient>
+                <pattern id="candleStripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="4" height="8" fill="#FFFFFF"/>
+                  <rect x="4" width="4" height="8" fill="#F28BB2"/>
+                </pattern>
+                <radialGradient id="flameGlow" cx="50%" cy="60%" r="50%">
+                  <stop offset="0%" stop-color="#FFF9C4" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#FFB76B" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Ceramic Pedestal Foot, Plate & Scalloped Lace Doily -->
+              <path d="M138,209 L182,209 Q188,231 206,243 L114,243 Q132,231 138,209 Z" fill="url(#standGrad)" stroke="#FFFFFF" stroke-width="2"/>
+              <ellipse cx="160" cy="245" rx="54" ry="9" fill="url(#standGrad)" stroke="#FFFFFF" stroke-width="2"/>
+              <ellipse cx="160" cy="203" rx="134" ry="18" fill="url(#plateGrad)" stroke="#FFFFFF" stroke-width="2.5"/>
+              <ellipse cx="160" cy="199" rx="118" ry="13" fill="#FFFBFD" stroke="#F7B2CC" stroke-width="1.8" stroke-dasharray="6 4"/>
+
+              <!-- Plump Jagged-Rimmed Cake Body (jagged edge hidden behind lid until tap 10) -->
+              <path d="M50,110 L66,95 L84,111 L104,93 L124,110 L142,92 L160,109 L178,92 L196,110 L216,93 L236,111 L254,95 L270,110 L270,187 Q160,209 50,187 Z" fill="url(#spongeGrad)" stroke="#FFFFFF" stroke-width="2.5"/>
+              <path d="M62,118 Q68,152 66,182" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+              <path d="M50,148 Q160,166 270,148 L270,158 Q160,176 50,158 Z" fill="url(#creamGrad)" opacity="0.9"/>
+
+              <!-- Vintage Lambeth Piped Swags & Bottom Ruffle -->
+              <path d="M52,160 Q79,180 106,164 Q133,184 160,166 Q187,184 214,164 Q241,180 268,160" fill="none" stroke="#FFFBFD" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M48,187 Q64,197 80,189 Q96,199 112,191 Q128,201 144,192 Q160,202 176,192 Q192,201 208,191 Q224,199 240,189 Q256,197 272,187" fill="none" stroke="#FFF5EE" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="80" cy="189" r="3" fill="#FFFFFF"/><circle cx="112" cy="191" r="3" fill="#FFFFFF"/>
+              <circle cx="144" cy="192" r="3" fill="#FFFFFF"/><circle cx="176" cy="192" r="3" fill="#FFFFFF"/>
+              <circle cx="208" cy="191" r="3" fill="#FFFFFF"/><circle cx="240" cy="189" r="3" fill="#FFFFFF"/>
+              <circle cx="106" cy="164" r="2.8" fill="#E56B9A"/><circle cx="160" cy="166" r="2.8" fill="#E56B9A"/><circle cx="214" cy="164" r="2.8" fill="#E56B9A"/>
+
+              <!-- Base Cracks (Taps 1-9) -->
+              <g class="crack-group c-lvl1" stroke="#7D3453" stroke-width="2.2" fill="none" stroke-linecap="round">
+                <path d="M96,125 L104,143 L97,159"/>
+                <path d="M224,123 L216,139 L225,155"/>
               </g>
-              <g class="crack-group c-lvl2" stroke="#7D3453" stroke-width="2.2" fill="none" stroke-linecap="round">
-                <path d="M118,54 L112,72 L122,86 L116,102"/>
-                <path d="M78,76 L90,82"/>
+              <g class="crack-group c-lvl2" stroke="#7D3453" stroke-width="2.4" fill="none" stroke-linecap="round">
+                <path d="M158,117 L150,139 L162,157 L154,177"/>
+                <path d="M104,143 L120,151"/>
               </g>
-              <g class="crack-group c-lvl3" stroke="#E56B9A" stroke-width="2.6" fill="none" stroke-linecap="round">
-                <path d="M54,70 L66,84 L58,98"/>
-                <path d="M184,68 L174,84 L182,100"/>
+              <g class="crack-group c-lvl3" stroke="#E56B9A" stroke-width="2.8" fill="none" stroke-linecap="round">
+                <path d="M72,135 L86,153 L76,171"/>
+                <path d="M248,133 L234,153 L244,173"/>
+              </g>
+
+              <!-- Unified Upper Lid + Candle (overlaps pink body solidly, pops off on tap 10) -->
+              <g class="cake-lid" id="cake-lid">
+                <!-- Thick Rounded Buttercream Icing + Drips (covers y=66..144) -->
+                <path d="M46,92 Q46,66 160,66 Q274,66 274,92 L274,124 Q260,142 246,122 Q232,146 216,120 Q200,142 184,122 Q170,146 160,124 Q148,146 134,122 Q118,142 102,120 Q86,146 72,122 Q58,142 46,124 Z" fill="url(#dripGrad)" stroke="#F7B2CC" stroke-width="2.5"/>
+
+                <!-- Top Piped Rosette Swirls -->
+                <g fill="#FFFBFD" stroke="#F7B2CC" stroke-width="1.6">
+                  <circle cx="76" cy="82" r="10"/><circle cx="114" cy="74" r="10"/>
+                  <circle cx="206" cy="74" r="10"/><circle cx="244" cy="82" r="10"/>
+                </g>
+
+                <!-- Grounded Candle (nested inside lid at x=160, y=68) -->
+                <g id="candle-wrap">
+                  <path d="M145,69 Q160,62 175,69" fill="#FFEAF2" stroke="#F7B2CC" stroke-width="1.5"/>
+                  <rect x="153" y="28" width="14" height="44" rx="4" fill="url(#candleStripes)" stroke="#E56B9A" stroke-width="1.5"/>
+                  <path d="M144,69 Q152,76 160,72 Q168,76 176,69 Q168,65 160,68 Q152,65 144,69 Z" fill="#FFFBFD" stroke="#F7B2CC" stroke-width="1.6"/>
+                  <line x1="160" y1="28" x2="160" y2="21" stroke="#7D3453" stroke-width="2" stroke-linecap="round"/>
+                  <g class="flame" id="flame">
+                    <circle cx="160" cy="10" r="18" fill="url(#flameGlow)"/>
+                    <path d="M160,-2 C166,6 167,15 160,21 C153,15 154,6 160,-2 Z" fill="#FFB76B"/>
+                    <path d="M160,5 C163,10 163,16 160,20 C157,16 157,10 160,5 Z" fill="#FFFDE7"/>
+                  </g>
+                  <circle class="smoke" id="smoke" cx="160" cy="12" r="6" fill="rgba(200, 185, 195, 0.7)"/>
+                </g>
+
+                <!-- Glossy Mini Strawberries + Sage-Mint Leaves -->
+                <g transform="translate(88, 60)">
+                  <path d="M-8,12 Q0,24 8,12 Q10,0 0,0 Q-10,0 -8,12 Z" fill="url(#berryGrad)"/>
+                  <path d="M-7,2 Q0,-4 7,2 Q0,5 -7,2 Z" fill="#9FC4A8"/>
+                  <circle cx="-3" cy="8" r="0.9" fill="#FFF5EE"/><circle cx="3" cy="10" r="0.9" fill="#FFF5EE"/><circle cx="0" cy="14" r="0.9" fill="#FFF5EE"/>
+                </g>
+                <g transform="translate(232, 60)">
+                  <path d="M-8,12 Q0,24 8,12 Q10,0 0,0 Q-10,0 -8,12 Z" fill="url(#berryGrad)"/>
+                  <path d="M-7,2 Q0,-4 7,2 Q0,5 -7,2 Z" fill="#9FC4A8"/>
+                  <circle cx="-3" cy="8" r="0.9" fill="#FFF5EE"/><circle cx="3" cy="10" r="0.9" fill="#FFF5EE"/><circle cx="0" cy="14" r="0.9" fill="#FFF5EE"/>
+                </g>
+                <g transform="translate(132, 56) scale(0.9)">
+                  <path d="M-8,12 Q0,24 8,12 Q10,0 0,0 Q-10,0 -8,12 Z" fill="url(#berryGrad)"/>
+                  <path d="M-7,2 Q0,-4 7,2 Q0,5 -7,2 Z" fill="#9FC4A8"/>
+                  <circle cx="-2" cy="9" r="0.9" fill="#FFF5EE"/><circle cx="2" cy="12" r="0.9" fill="#FFF5EE"/>
+                </g>
+
+                <!-- Pearl Sprinkles (clear of the bow) -->
+                <circle cx="68" cy="104" r="3" fill="#F28BB2"/><circle cx="252" cy="104" r="3" fill="#F28BB2"/>
+                <circle cx="92" cy="108" r="2.6" fill="#E56B9A"/><circle cx="228" cy="108" r="2.6" fill="#E56B9A"/>
+
+                <!-- Layered Pastel Pink Satin Bow with Flowing Tails -->
+                <path d="M156,112 Q142,132 134,146 L146,142 Z" fill="#E56B9A" stroke="#FFFFFF" stroke-width="1.5"/>
+                <path d="M164,112 Q178,132 186,146 L174,142 Z" fill="#E56B9A" stroke="#FFFFFF" stroke-width="1.5"/>
+                <path d="M160,108 L128,94 Q120,108 128,122 Z" fill="url(#bowSilk)" stroke="#FFFFFF" stroke-width="2"/>
+                <path d="M160,108 L192,94 Q200,108 192,122 Z" fill="url(#bowSilk)" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="160" cy="108" r="7" fill="#E56B9A" stroke="#FFFFFF" stroke-width="2"/>
+
+                <!-- Lid Cracks (Taps 1-9) -->
+                <g class="crack-group c-lvl1" stroke="#7D3453" stroke-width="2" fill="none" stroke-linecap="round">
+                  <path d="M108,82 L116,100"/>
+                </g>
+                <g class="crack-group c-lvl2" stroke="#7D3453" stroke-width="2.2" fill="none" stroke-linecap="round">
+                  <path d="M210,80 L200,98 L208,116"/>
+                </g>
+                <g class="crack-group c-lvl3" stroke="#E56B9A" stroke-width="2.6" fill="none" stroke-linecap="round">
+                  <path d="M158,76 L164,92 L154,104"/>
+                </g>
               </g>
             </svg>
-
-            <!-- Upper Lid / Icing + Candle (pops off on tap 10) -->
-            <div class="cake-lid" id="cake-lid">
-              <div class="candle-wrap" id="candle-wrap">
-                <div class="flame" id="flame"></div>
-                <div class="smoke" id="smoke"></div>
-                <div class="candle-stick"></div>
-              </div>
-              <svg class="cake-top-svg" viewBox="0 0 240 96" aria-hidden="true">
-                <path d="M34,44 Q34,24 120,24 Q206,24 206,44 L206,66 Q190,78 176,64 Q162,78 146,64 Q132,78 120,66 Q106,78 92,64 Q78,78 64,64 Q50,78 34,66 Z" fill="#FFFBFD" stroke="#F7B2CC" stroke-width="2.5"/>
-                <circle cx="66" cy="40" r="4" fill="#F28BB2"/>
-                <circle cx="174" cy="40" r="4" fill="#F28BB2"/>
-                <circle cx="92" cy="48" r="3.5" fill="#F7B2CC"/>
-                <circle cx="148" cy="48" r="3.5" fill="#F7B2CC"/>
-                <!-- Little pink bow on cake -->
-                <path d="M120,56 L104,48 Q100,56 104,64 Z" fill="#F28BB2" stroke="#FFFFFF" stroke-width="1.5"/>
-                <path d="M120,56 L136,48 Q140,56 136,64 Z" fill="#F28BB2" stroke="#FFFFFF" stroke-width="1.5"/>
-                <circle cx="120" cy="56" r="4" fill="#E56B9A" stroke="#FFFFFF" stroke-width="1.5"/>
-                <!-- Lid cracks -->
-                <g class="crack-group c-lvl1" stroke="#7D3453" stroke-width="1.8" fill="none" stroke-linecap="round">
-                  <path d="M84,32 L90,46"/>
-                </g>
-                <g class="crack-group c-lvl2" stroke="#7D3453" stroke-width="2" fill="none" stroke-linecap="round">
-                  <path d="M154,30 L146,44 L152,58"/>
-                </g>
-                <g class="crack-group c-lvl3" stroke="#E56B9A" stroke-width="2.4" fill="none" stroke-linecap="round">
-                  <path d="M118,28 L124,42 L116,52"/>
-                </g>
-              </svg>
-            </div>
           </button>
         </div>
 
@@ -141,6 +237,7 @@
     </div>
   </div>
 
+  <script src="./sfx.js"></script>
   <script src="./cake.js"></script>
 </body>
 </html>

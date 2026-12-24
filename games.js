@@ -198,9 +198,14 @@
   }
 
   function celebrateCatch() {
+    window.SFX?.dollCatch(caughtCount);
+    if (UNLOCK_AT.includes(caughtCount)) {
+      setTimeout(() => window.SFX?.sparkle(2), 180);
+    }
     const rect = clawCanvas.getBoundingClientRect();
     spawnConfetti(rect.left + rect.width * 0.14, rect.top + rect.height * 0.8, 22);
     if (caughtCount >= 10) {
+      setTimeout(() => window.SFX?.fanfare(), 280);
       spawnConfetti(window.innerWidth * 0.5, window.innerHeight * 0.42, 60);
       setTimeout(() => { winOverlay.hidden = false; }, reducedMotion ? 50 : 380);
     }
@@ -335,7 +340,13 @@
     const floorY = H - 30;
 
     if (claw.state === 'idle') {
-      claw.x = Math.min(maxX, Math.max(minX, claw.x + moveDir * MOVE_SPEED));
+      const nextX = Math.min(maxX, Math.max(minX, claw.x + moveDir * MOVE_SPEED));
+      if (moveDir !== 0 && nextX !== claw.x) {
+        claw.x = nextX;
+        window.SFX?.clawMoveTick();
+      } else {
+        window.SFX?.stopClawMove();
+      }
       claw.prong += (0.45 - claw.prong) * 0.15;
     } else if (claw.state === 'dropping') {
       claw.prong += (1 - claw.prong) * 0.25;
@@ -345,8 +356,10 @@
         claw.grabbed = hit;
         claw.state = 'closing';
         claw.timer = 9;
+        window.SFX?.clawGrab();
       } else if (claw.y >= floorY) {
         claw.state = 'returning';
+        window.SFX?.clawMiss();
       }
     } else if (claw.state === 'closing') {
       claw.prong += (0.05 - claw.prong) * 0.35;
@@ -438,6 +451,7 @@
     moveDir = dir;
     joystickStick.classList.toggle('tilt-left', dir < 0);
     joystickStick.classList.toggle('tilt-right', dir > 0);
+    if (dir === 0) window.SFX?.stopClawMove();
   }
 
   function bindHold(btn, dir) {
@@ -453,6 +467,8 @@
     btn.addEventListener('pointerup', stop);
     btn.addEventListener('pointercancel', stop);
     btn.addEventListener('pointerleave', stop);
+    btn.addEventListener('blur', stop);
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
   }
 
   bindHold(btnLeft, -1);
@@ -460,6 +476,7 @@
 
   function triggerDrop() {
     if (claw.state === 'idle' && caughtCount < 10) {
+      window.SFX?.clawDrop();
       claw.state = 'dropping';
     }
   }
@@ -467,8 +484,14 @@
   btnDrop.addEventListener('click', triggerDrop);
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') setMove(-1);
-    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') setMove(1);
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+      if (e.key === 'ArrowLeft') e.preventDefault();
+      setMove(-1);
+    }
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+      if (e.key === 'ArrowRight') e.preventDefault();
+      setMove(1);
+    }
     if (e.key === ' ' || e.key === 'Enter') {
       if (document.activeElement?.tagName !== 'A') {
         e.preventDefault();

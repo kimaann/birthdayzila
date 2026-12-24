@@ -169,8 +169,10 @@
 
     setTimeout(() => {
       cards.forEach((c) => c.classList.remove('is-flipped'));
+      window.SFX?.cardFlip();
       setTimeout(() => {
         setStatus('Shuffling...');
+        window.SFX?.cardShuffle();
         visualShuffle(() => {
           setStatus(`0 / ${totalPairs} pairs`);
           isLocked = false;
@@ -185,6 +187,7 @@
     }
 
     card.classList.add('is-flipped');
+    window.SFX?.cardFlip();
     flipped.push(card);
 
     if (flipped.length < 2) return;
@@ -197,17 +200,20 @@
       setTimeout(() => {
         a.classList.add('is-matched');
         b.classList.add('is-matched');
+        window.SFX?.match(matchedPairs);
         setStatus(`${matchedPairs} / ${totalPairs} pairs`);
         flipped = [];
         isLocked = false;
 
         if (matchedPairs === totalPairs) {
+          setTimeout(() => window.SFX?.fanfare(), 240);
           spawnConfetti(window.innerWidth * 0.5, window.innerHeight * 0.45, 65);
           setTimeout(() => { winOverlay.hidden = false; }, reducedMotion ? 60 : 420);
         }
       }, 240);
     } else {
       setTimeout(() => {
+        window.SFX?.mismatch();
         a.classList.add('is-shake');
         b.classList.add('is-shake');
         setTimeout(() => {

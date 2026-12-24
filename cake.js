@@ -124,6 +124,8 @@ const REQUIRED_TAPS = 10;
 
   function triggerBoom() {
     burstDone = true;
+    window.SFX?.cakeBoom();
+    setTimeout(() => window.SFX?.sparkle(3), 260);
     cakeBtn.classList.remove('is-tremor');
     flame.classList.add('is-out');
     smoke.classList.add('is-puff');
@@ -139,6 +141,7 @@ const REQUIRED_TAPS = 10;
   }
 
   function openLetter() {
+    window.SFX?.envelopeOpen();
     envelope.classList.add('is-open');
     setTimeout(() => {
       modal.hidden = false;
@@ -187,6 +190,7 @@ const REQUIRED_TAPS = 10;
     if (taps >= REQUIRED_TAPS) {
       triggerBoom();
     } else {
+      window.SFX?.cakeTap(taps);
       updateCrackStage();
     }
   });

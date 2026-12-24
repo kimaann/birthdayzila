@@ -17,8 +17,9 @@
 
 html, body {
   width: 100%;
+  min-height: 100vh;
   min-height: 100svh;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: 'Quicksand', sans-serif;
   color: var(--text);
   background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
@@ -145,6 +146,8 @@ body.is-leaving {
   box-shadow: 0 10px 24px rgba(229, 107, 154, 0.32), inset 0 2px 6px rgba(255, 255, 255, 0.55);
   overflow: visible;
   cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -160,13 +163,15 @@ body.is-leaving {
   transition: background-position 0.6s ease;
 }
 
-.play-btn:hover {
-  animation: wiggle 0.45s ease-in-out;
-  box-shadow: 0 14px 28px rgba(229, 107, 154, 0.42), inset 0 2px 8px rgba(255, 255, 255, 0.7);
-}
+@media (hover: hover) {
+  .play-btn:hover {
+    animation: wiggle 0.45s ease-in-out;
+    box-shadow: 0 14px 28px rgba(229, 107, 154, 0.42), inset 0 2px 8px rgba(255, 255, 255, 0.7);
+  }
 
-.play-btn:hover::after {
-  background-position: -60% 0;
+  .play-btn:hover::after {
+    background-position: -60% 0;
+  }
 }
 
 .play-btn:active {
@@ -318,6 +323,11 @@ body.is-leaving {
     grid-row: 2;
     width: min(42vw, 175px);
   }
+}
+
+@media (min-width: 769px) and (max-height: 760px) {
+  .stage { padding: 16px 32px; }
+  .char { width: clamp(150px, 20vw, 230px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

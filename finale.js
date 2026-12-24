@@ -113,10 +113,11 @@ const FINALE_TEXT = "Happy Birthday, Zila! 🧸🩷";
     charRight.classList.add('is-excited');
   }
 
-  // Click sparkle anywhere
+  // Click sparkle anywhere (only when video is not playing)
   window.addEventListener('pointerdown', (e) => {
     if (e.target.closest('button, a')) return;
     spawnBurst(e.clientX, e.clientY, 10, 3.5);
+    if (!isPlaying) window.SFX?.sparkle();
   });
 
   // Load YouTube IFrame API if valid ID exists
@@ -157,6 +158,7 @@ const FINALE_TEXT = "Happy Birthday, Zila! 🧸🩷";
           } else if (ev.data === YT.PlayerState.ENDED) {
             isPlaying = false;
             mainPlayBtn.textContent = 'Replay video';
+            window.SFX?.fanfare();
             bounceChars();
             spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 70, 7.5);
             finaleCard.hidden = false;
@@ -169,6 +171,7 @@ const FINALE_TEXT = "Happy Birthday, Zila! 🧸🩷";
   function openEnvelopeAndPlay() {
     if (!isOpened) {
       isOpened = true;
+      window.SFX?.envelopeOpen();
       const rect = envelopeCover.getBoundingClientRect();
       spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 26, 5.5);
       envelopeCover.classList.add('is-opening');

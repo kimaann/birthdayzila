@@ -108,17 +108,24 @@
   }
 
   // Click / tap burst anywhere
+  let lastSparkleSfx = 0;
   window.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('#play-btn')) return;
+    if (e.target.closest('#play-btn, #sfx-toggle')) return;
     burst(e.clientX, e.clientY, 14);
+    const now = performance.now();
+    if (now - lastSparkleSfx > 90) {
+      lastSparkleSfx = now;
+      window.SFX?.sparkle(Math.floor(Math.random() * 5));
+    }
   });
 
-  // Subtle desktop mouse sparkle trail + light parallax
+  // Subtle desktop mouse sparkle trail + light parallax (fine pointer only)
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
   const parallaxEls = document.querySelectorAll('[data-parallax]');
   let lastTrail = 0;
 
   window.addEventListener('pointermove', (e) => {
-    if (reducedMotion || e.pointerType !== 'mouse') return;
+    if (reducedMotion || !isFinePointer || e.pointerType !== 'mouse') return;
 
     const now = performance.now();
     if (now - lastTrail > 38) {
@@ -148,6 +155,7 @@
   if (playBtn) {
     playBtn.addEventListener('click', (e) => {
       e.preventDefault();
+      window.SFX?.fanfare();
       const target = playBtn.getAttribute('href') || './games.html';
 
       if (reducedMotion) {
