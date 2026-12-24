@@ -162,7 +162,7 @@ html, body {
   50% { transform: translateY(-8px) rotate(1.5deg); }
 }
 
-/* 3D Memory Card */
+/* 3D Memory Card (iOS Safari WebKit-safe) */
 .card {
   position: relative;
   width: 100%;
@@ -171,14 +171,23 @@ html, body {
   background: transparent;
   cursor: pointer;
   padding: 0;
+  perspective: 900px;
   touch-action: manipulation;
   user-select: none;
+}
+
+.card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.card.is-flipped,
-.card.is-matched {
+.card.is-flipped .card-inner,
+.card.is-matched .card-inner {
   transform: rotateY(180deg);
 }
 
@@ -194,6 +203,10 @@ html, body {
 
 /* Coquette pink satin bow card back */
 .card-back {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0s linear 0.24s, visibility 0s linear 0.24s;
   background: linear-gradient(160deg, #FFFBFD 0%, #FFEAF2 55%, #FAD6E5 100%);
   border: 2.5px solid var(--white);
   display: flex;
@@ -216,16 +229,39 @@ html, body {
   z-index: 1;
   width: 62%;
   height: auto;
-  filter: drop-shadow(0 2px 4px rgba(229, 107, 154, 0.22));
 }
 
 /* After Dark Chibi Card Front */
 .card-front {
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0s linear 0.24s, visibility 0s linear 0.24s;
   transform: rotateY(180deg);
-  background: var(--white);
+  background: #2C2538;
   border: 2.5px solid var(--white);
   padding: 5px;
   display: flex;
+}
+
+.card.is-flipped .card-front,
+.card.is-matched .card-front {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+}
+
+.card.is-flipped .card-back,
+.card.is-matched .card-back {
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.board.is-preview .card-back,
+.board.is-preview .card-front {
+  transition: none;
 }
 
 .card-front-inner {
@@ -249,10 +285,13 @@ html, body {
 
 .card.is-matched .card-front {
   box-shadow: 0 0 0 2px var(--pink-mid), 0 8px 18px rgba(229, 107, 154, 0.35);
+}
+
+.card.is-matched .card-inner {
   animation: matchPulse 0.55s ease;
 }
 
-.card.is-shake {
+.card.is-shake .card-inner {
   animation: cardShake 0.42s ease;
 }
 
@@ -271,7 +310,7 @@ html, body {
 /* Mobile <= 768px: tuck small pairs above & below grid */
 @media (max-width: 768px) {
   .page {
-    padding: max(56px, calc(44px + env(safe-area-inset-top))) 12px max(20px, env(safe-area-inset-bottom));
+    padding: max(56px, calc(44px + env(safe-area-inset-top))) 12px calc(18px + env(safe-area-inset-bottom));
     justify-content: center;
     gap: 10px;
   }

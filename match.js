@@ -112,8 +112,10 @@
       btn.dataset.idx = idx;
       btn.setAttribute('aria-label', 'Memory card');
       btn.innerHTML = `
-        <span class="card-face card-back">${BACK_BOW_SVG}</span>
-        <span class="card-face card-front"><span class="card-front-inner">${buildChibiSVG(design)}</span></span>
+        <span class="card-inner">
+          <span class="card-face card-back">${BACK_BOW_SVG}</span>
+          <span class="card-face card-front"><span class="card-front-inner">${buildChibiSVG(design)}</span></span>
+        </span>
       `;
       btn.addEventListener('click', () => handleCardClick(btn));
       board.appendChild(btn);
@@ -161,6 +163,7 @@
     flipped = [];
     matchedPairs = 0;
     winOverlay.hidden = true;
+    board.classList.add('is-preview');
     createBoard();
     setStatus('Memorize them~');
 
@@ -168,6 +171,7 @@
     const flipCloseMs = reducedMotion ? 80 : 520;
 
     setTimeout(() => {
+      board.classList.remove('is-preview');
       cards.forEach((c) => c.classList.remove('is-flipped'));
       window.SFX?.cardFlip();
       setTimeout(() => {
