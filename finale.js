@@ -1,4 +1,4 @@
-const YOUTUBE_URL = "PASTE_YOUTUBE_UNLISTED_URL_HERE"; // Supports youtu.be, watch?v=, embed/, shorts/, or 11-char ID
+const YOUTUBE_URL = "https://youtu.be/AizKUNPU1CM"; // Supports youtu.be, watch?v=, embed/, shorts/, or 11-char ID
 const PAGE_TITLE = "A Little Video For You 🩷";
 const FINALE_TEXT = "Happy Birthday, Zila! 🧸🩷";
 
