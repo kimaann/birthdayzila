@@ -770,6 +770,8 @@ html, body {
 /* Controls Below Card */
 .share-controls {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -828,24 +830,104 @@ html, body {
 .tab-panel[hidden] { display: none; }
 
 .tab-panel {
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.photo-picker {
+.photo-picker-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
+}
+
+.photo-picker-wrap::before,
+.photo-picker-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.photo-picker-wrap::before {
+  left: 0;
+  background: linear-gradient(90deg, #FFEAF2, transparent);
+}
+
+.photo-picker-wrap::after {
+  right: 0;
+  background: linear-gradient(270deg, #FFEAF2, transparent);
+}
+
+.photo-picker-wrap.can-left::before { opacity: 1; }
+.photo-picker-wrap.can-right::after { opacity: 1; }
+
+.picker-nav[hidden] { display: none; }
+
+.picker-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--pink-soft);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--pink-deep);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(229, 107, 154, 0.22);
+}
+
+.picker-prev { left: 2px; }
+.picker-next { right: 2px; }
+
+.photo-picker {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  gap: 10px;
+  padding: 6px 10px;
   overflow-x: auto;
-  padding: 4px 2px;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.photo-picker.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
 }
 
 .photo-picker::-webkit-scrollbar { display: none; }
 
 .picker-thumb {
   flex: 0 0 auto;
+  scroll-snap-align: center;
   width: 44px;
   height: 44px;
   padding: 0;
@@ -867,10 +949,12 @@ html, body {
   height: 100%;
   object-fit: cover;
   display: block;
+  pointer-events: none;
 }
 
 .picker-upload {
   flex: 0 0 auto;
+  scroll-snap-align: center;
   min-height: 38px;
   padding: 0 12px;
   border-radius: 999px;

@@ -251,8 +251,12 @@
         </div>
 
         <div class="tab-panel" id="panel-photo">
-          <div class="photo-picker" id="photo-picker" aria-label="Choose a preset photo">
-            <button type="button" class="picker-upload" id="btn-upload-photo">+ Upload</button>
+          <div class="photo-picker-wrap" id="photo-picker-wrap">
+            <button type="button" class="picker-nav picker-prev" id="picker-prev" aria-label="Scroll photos left" hidden>‹</button>
+            <div class="photo-picker" id="photo-picker" aria-label="Choose a preset photo">
+              <button type="button" class="picker-upload" id="btn-upload-photo">+ Upload</button>
+            </div>
+            <button type="button" class="picker-nav picker-next" id="picker-next" aria-label="Scroll photos right" hidden>›</button>
           </div>
           <div class="slider-grid slider-grid-photo">
             <label class="slider-item"><span>Photo Zoom</span><input type="range" id="photo-zoom-range" min="1" max="2.5" step="0.02" value="1"></label>

@@ -285,7 +285,10 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
   const tabHat = document.getElementById('tab-hat');
   const panelPhoto = document.getElementById('panel-photo');
   const panelHat = document.getElementById('panel-hat');
+  const photoPickerWrap = document.getElementById('photo-picker-wrap');
   const photoPicker = document.getElementById('photo-picker');
+  const pickerPrev = document.getElementById('picker-prev');
+  const pickerNext = document.getElementById('picker-next');
   const fileInput = document.getElementById('share-file-input');
   const btnUploadPhoto = document.getElementById('btn-upload-photo');
   const photoZoomRange = document.getElementById('photo-zoom-range');
@@ -400,7 +403,20 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
     });
   }
 
-  // Build preset photo picker thumbnails
+  function updatePickerNav() {
+    if (!photoPicker || !photoPickerWrap) return;
+    const maxScroll = photoPicker.scrollWidth - photoPicker.clientWidth;
+    const canLeft = photoPicker.scrollLeft > 4;
+    const canRight = maxScroll - photoPicker.scrollLeft > 4;
+    photoPickerWrap.classList.toggle('can-left', canLeft);
+    photoPickerWrap.classList.toggle('can-right', canRight);
+    if (pickerPrev) pickerPrev.hidden = !canLeft;
+    if (pickerNext) pickerNext.hidden = !canRight;
+  }
+
+  let suppressPickerClick = false;
+
+  // Build preset photo picker thumbnails (+ Upload stays first on left)
   if (photoPicker) {
     SHARE_PHOTOS.forEach((src, i) => {
       const btn = document.createElement('button');
@@ -411,14 +427,61 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
       const thumb = document.createElement('img');
       thumb.src = src;
       thumb.alt = '';
-      thumb.onerror = () => { btn.remove(); };
+      thumb.draggable = false;
+      thumb.onload = updatePickerNav;
+      thumb.onerror = () => { btn.remove(); updatePickerNav(); };
       btn.appendChild(thumb);
-      btn.addEventListener('click', () => selectPhoto(src, true));
-      photoPicker.insertBefore(btn, btnUploadPhoto);
+      btn.addEventListener('click', () => {
+        if (suppressPickerClick) return;
+        selectPhoto(src, true);
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      });
+      photoPicker.appendChild(btn);
     });
+
+    photoPicker.addEventListener('scroll', updatePickerNav, { passive: true });
+    pickerPrev?.addEventListener('click', () => photoPicker.scrollBy({ left: -140, behavior: 'smooth' }));
+    pickerNext?.addEventListener('click', () => photoPicker.scrollBy({ left: 140, behavior: 'smooth' }));
+
+    // Mouse wheel -> horizontal scroll
+    photoPicker.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        photoPicker.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+
+    // Mouse drag-to-scroll with >6px threshold
+    let pickerDrag = false;
+    let pickerStartX = 0;
+    let pickerStartScroll = 0;
+    photoPicker.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      pickerDrag = true;
+      suppressPickerClick = false;
+      pickerStartX = e.clientX;
+      pickerStartScroll = photoPicker.scrollLeft;
+      photoPicker.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!pickerDrag) return;
+      const dx = e.clientX - pickerStartX;
+      if (Math.abs(dx) > 6) suppressPickerClick = true;
+      photoPicker.scrollLeft = pickerStartScroll - dx;
+    });
+    const endPickerDrag = () => {
+      if (!pickerDrag) return;
+      pickerDrag = false;
+      photoPicker.classList.remove('is-dragging');
+      setTimeout(() => { suppressPickerClick = false; }, 0);
+    };
+    window.addEventListener('pointerup', endPickerDrag);
+    window.addEventListener('pointercancel', endPickerDrag);
   }
 
-  btnUploadPhoto?.addEventListener('click', () => fileInput?.click());
+  btnUploadPhoto?.addEventListener('click', () => {
+    if (!suppressPickerClick) fileInput?.click();
+  });
   fileInput?.addEventListener('change', (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -462,6 +525,7 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
       hatY = -storyPhotoStage.clientWidth * 0.54;
     }
     applyHatTransform();
+    requestAnimationFrame(updatePickerNav);
   }
 
   function closeShareModal() {
