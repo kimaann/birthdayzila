@@ -4,6 +4,10 @@ const FINALE_TEXT = "Happy Birthday, Zila! 🧸🩷";
 
 const SHARE_AGE = "22";
 const SHARE_TITLE = "Happy Birthday\nZila";
+const SHARE_PHOTO_SRC = "./assets/photos/zila-share.jpg"; // Put photo in assets/photos/ (supports .jpg/.png/.webp)
+const SHARE_PHOTO_ZOOM = 1; // Adjust slightly (e.g. 1.15) if you want a closer crop
+const SHARE_PHOTO_POS_Y = 25; // Vertical crop focus in % (0=top, 50=center, 100=bottom)
+const SHARE_SHOW_HAT = true; // Set false if the photo doesn't need the birthday hat overlay
 const SHARE_STICKER_SRC = "./assets/photos/zila-sticker.png";
 const SHARE_COVER_SRC = "./assets/photos/supernatural-cover.jpg"; // Optional spinning circle image; falls back cleanly to pastel vinyl disc
 const SHARE_SONG_SRC = "./assets/audio/supernatural.mp3"; // Optional audio for live popup preview only
@@ -235,11 +239,10 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
   const btnCloseShare = document.getElementById('btn-close-share');
   const storyCard = document.getElementById('story-card');
   const storyPhotoStage = document.getElementById('story-photo-stage');
-  const storyPhotoCircle = document.getElementById('story-photo-circle');
   const storyPhotoImg = document.getElementById('story-photo-img');
-  const storyPhotoPlaceholder = document.getElementById('story-photo-placeholder');
   const storyHatWrap = document.getElementById('story-hat-wrap');
   const hatSvg = document.getElementById('hat-svg');
+  const hatControlsWrap = document.getElementById('hat-controls-wrap');
   const storyHeadline = document.getElementById('story-headline');
   const storyAgeVal = document.getElementById('story-age-val');
   const storyStickerLeft = document.getElementById('story-sticker-left');
@@ -249,11 +252,8 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
   const musicPill = document.getElementById('music-pill');
   const musicLabel = document.getElementById('music-label');
 
-  const fileInput = document.getElementById('share-file-input');
-  const btnUploadPhoto = document.getElementById('btn-upload-photo');
   const btnToggleHat = document.getElementById('btn-toggle-hat');
   const btnResetShare = document.getElementById('btn-reset-share');
-  const zoomRange = document.getElementById('zoom-range');
   const hatScaleRange = document.getElementById('hat-scale-range');
   const hatRotRange = document.getElementById('hat-rot-range');
   const btnShareIg = document.getElementById('btn-share-ig');
@@ -272,11 +272,8 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
     storyStickerRight.src = SHARE_STICKER_SRC;
   }
 
-  let uploadedImg = null;
-  let photoZoom = 1;
-  let photoX = 0;
-  let photoY = 0;
-  let hatVisible = false;
+  let fixedPhotoImg = null;
+  let hatVisible = SHARE_SHOW_HAT;
   let hatX = 0;
   let hatY = -92;
   let hatScale = 1;
@@ -284,17 +281,43 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
   let songAudio = null;
   let songSpinning = false;
 
-  function applyPhotoTransform() {
-    if (!uploadedImg) return;
-    const diam = storyPhotoCircle.clientWidth || 180;
-    const ratio = uploadedImg.naturalWidth / uploadedImg.naturalHeight;
-    let w = diam;
-    let h = diam;
-    if (ratio > 1) w = diam * ratio;
-    else h = diam / ratio;
-    storyPhotoImg.style.width = `${w}px`;
-    storyPhotoImg.style.height = `${h}px`;
-    storyPhotoImg.style.transform = `translate3d(${photoX}px, ${photoY}px, 0) scale(${photoZoom})`;
+  if (hatControlsWrap) hatControlsWrap.hidden = !SHARE_SHOW_HAT;
+
+  // Apply fixed photo crop & preload for canvas export
+  storyPhotoImg.style.objectPosition = `50% ${SHARE_PHOTO_POS_Y}%`;
+  storyPhotoImg.style.transformOrigin = `50% ${SHARE_PHOTO_POS_Y}%`;
+  storyPhotoImg.style.transform = `scale(${SHARE_PHOTO_ZOOM})`;
+
+  function loadFixedPhoto() {
+    return new Promise((resolve) => {
+      if (!SHARE_PHOTO_SRC) { resolve(null); return; }
+      if (fixedPhotoImg && fixedPhotoImg.complete && fixedPhotoImg.naturalWidth > 0) {
+        resolve(fixedPhotoImg);
+        return;
+      }
+      storyPhotoImg.onload = () => {
+        storyPhotoImg.hidden = false;
+        fixedPhotoImg = storyPhotoImg;
+        resolve(storyPhotoImg);
+      };
+      storyPhotoImg.onerror = () => {
+        storyPhotoImg.hidden = true;
+        fixedPhotoImg = null;
+        resolve(null);
+      };
+      if (!storyPhotoImg.getAttribute('src')) {
+        storyPhotoImg.src = SHARE_PHOTO_SRC;
+      } else if (storyPhotoImg.complete) {
+        if (storyPhotoImg.naturalWidth > 0) {
+          storyPhotoImg.hidden = false;
+          fixedPhotoImg = storyPhotoImg;
+          resolve(storyPhotoImg);
+        } else {
+          storyPhotoImg.hidden = true;
+          resolve(null);
+        }
+      }
+    });
   }
 
   function applyHatTransform() {
@@ -304,17 +327,12 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
   }
 
   function resetShareState() {
-    photoZoom = 1;
-    photoX = 0;
-    photoY = 0;
     hatX = 0;
     hatY = -(storyPhotoStage.clientWidth || 180) * 0.48;
     hatScale = 1;
     hatRot = -8;
-    zoomRange.value = '1';
     hatScaleRange.value = '1';
     hatRotRange.value = '-8';
-    applyPhotoTransform();
     applyHatTransform();
   }
 
@@ -329,10 +347,10 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
     if (player && playerReady && isPlaying) player.pauseVideo();
     window.SFX?.click?.();
     shareModal.hidden = false;
+    loadFixedPhoto();
     if (hatY === -92 && storyPhotoStage.clientWidth) {
       hatY = -storyPhotoStage.clientWidth * 0.48;
     }
-    applyPhotoTransform();
     applyHatTransform();
   }
 
@@ -348,57 +366,17 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
     if (e.key === 'Escape' && !shareModal.hidden) closeShareModal();
   });
 
-  // Upload photo
-  btnUploadPhoto.addEventListener('click', () => fileInput.click());
-  storyPhotoCircle.addEventListener('click', () => {
-    if (!uploadedImg) fileInput.click();
-  });
-
-  fileInput.addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      uploadedImg = img;
-      storyPhotoImg.src = url;
-      storyPhotoImg.hidden = false;
-      storyPhotoPlaceholder.hidden = true;
-      photoZoom = 1;
-      photoX = 0;
-      photoY = 0;
-      zoomRange.value = '1';
-      hatVisible = true;
-      hatX = 0;
-      hatY = -(storyPhotoStage.clientWidth || 180) * 0.48;
-      applyPhotoTransform();
-      applyHatTransform();
-    };
-    img.src = url;
-  });
-
-  // Drag photo pan
-  let dragTarget = null;
+  // Drag hat only
+  let dragHat = false;
   let startPX = 0;
   let startPY = 0;
   let baseX = 0;
   let baseY = 0;
 
-  storyPhotoCircle.addEventListener('pointerdown', (e) => {
-    if (!uploadedImg) return;
-    e.preventDefault();
-    dragTarget = 'photo';
-    startPX = e.clientX;
-    startPY = e.clientY;
-    baseX = photoX;
-    baseY = photoY;
-    storyPhotoCircle.setPointerCapture(e.pointerId);
-  });
-
   storyHatWrap.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     e.stopPropagation();
-    dragTarget = 'hat';
+    dragHat = true;
     startPX = e.clientX;
     startPY = e.clientY;
     baseX = hatX;
@@ -407,28 +385,15 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
   });
 
   window.addEventListener('pointermove', (e) => {
-    if (!dragTarget) return;
-    const dx = e.clientX - startPX;
-    const dy = e.clientY - startPY;
-    if (dragTarget === 'photo') {
-      photoX = baseX + dx;
-      photoY = baseY + dy;
-      applyPhotoTransform();
-    } else if (dragTarget === 'hat') {
-      hatX = baseX + dx;
-      hatY = baseY + dy;
-      applyHatTransform();
-    }
+    if (!dragHat) return;
+    hatX = baseX + (e.clientX - startPX);
+    hatY = baseY + (e.clientY - startPY);
+    applyHatTransform();
   });
 
-  const endDrag = () => { dragTarget = null; };
+  const endDrag = () => { dragHat = false; };
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
-
-  zoomRange.addEventListener('input', () => {
-    photoZoom = Number(zoomRange.value);
-    applyPhotoTransform();
-  });
 
   hatScaleRange.addEventListener('input', () => {
     hatScale = Number(hatScaleRange.value);
@@ -541,20 +506,19 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
     g.fill();
     g.restore();
 
-    if (uploadedImg) {
+    const photoImg = await loadFixedPhoto();
+    if (photoImg) {
       g.save();
       g.beginPath();
       g.arc(cx, cy, rad - 8, 0, Math.PI * 2);
       g.clip();
-      const ratio = uploadedImg.naturalWidth / uploadedImg.naturalHeight;
       const diam = rad * 2;
-      let dw = diam;
-      let dh = diam;
-      if (ratio > 1) dw = diam * ratio;
-      else dh = diam / ratio;
-      g.translate(cx + photoX * scaleFactor, cy + photoY * scaleFactor);
-      g.scale(photoZoom, photoZoom);
-      g.drawImage(uploadedImg, -dw / 2, -dh / 2, dw, dh);
+      const coverScale = Math.max(diam / photoImg.naturalWidth, diam / photoImg.naturalHeight);
+      const dw = photoImg.naturalWidth * coverScale * SHARE_PHOTO_ZOOM;
+      const dh = photoImg.naturalHeight * coverScale * SHARE_PHOTO_ZOOM;
+      const dx = cx - dw / 2;
+      const dy = (cy - rad) + (diam - dh) * (SHARE_PHOTO_POS_Y / 100);
+      g.drawImage(photoImg, dx, dy, dw, dh);
       g.restore();
     }
 

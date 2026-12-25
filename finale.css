@@ -575,31 +575,21 @@ html, body {
   border-radius: 50%;
   overflow: hidden;
   border: 4px solid var(--white);
-  background: rgba(255, 255, 255, 0.65);
+  background: linear-gradient(160deg, #FFFBFD, #FAD6E5);
   box-shadow: 0 10px 24px rgba(229, 107, 154, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
-  touch-action: none;
-  cursor: grab;
 }
 
-.story-photo-circle:active { cursor: grabbing; }
+.story-photo-circle img[hidden] { display: none; }
 
 .story-photo-circle img {
-  position: absolute;
-  max-width: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
   pointer-events: none;
-  transform-origin: center center;
-}
-
-.story-photo-placeholder {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--pink-deep);
-  border: 1.5px dashed var(--pink-soft);
-  padding: 10px 14px;
-  border-radius: 999px;
 }
 
 .story-hat-wrap[hidden] { display: none; }
@@ -763,10 +753,17 @@ html, body {
   touch-action: manipulation;
 }
 
+.hat-controls-wrap[hidden] { display: none; }
+.hat-controls-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .slider-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
 
 .slider-item {
