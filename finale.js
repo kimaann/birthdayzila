@@ -1,5 +1,7 @@
 const YOUTUBE_URL = "https://youtu.be/AizKUNPU1CM"; // Supports youtu.be, watch?v=, embed/, shorts/, or 11-char ID
 const PAGE_TITLE = "A Little Video For You 🩷";
+const VIDEO_NOTE_TEXT = "Ditonton sampai habis yaaa, masih ada lagiii~ ✨🩷"; // Shown above video initially & on replay
+const VIDEO_NOTE_END_TEXT = "Yeay selesai! Jangan lupa klik Share di bawah yaa 📸🩷"; // Shown when video ends
 const FINALE_TEXT = "Happy Birthday, Zila! 🧸🩷";
 
 const SHARE_AGE = "22";
@@ -17,6 +19,7 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
 
 (() => {
   const pageTitle = document.getElementById('page-title');
+  const videoNote = document.getElementById('video-note');
   const finaleText = document.getElementById('finale-text');
   const envelopeCover = document.getElementById('envelope-cover');
   const sealBtn = document.getElementById('seal-btn');
@@ -31,6 +34,20 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
 
   pageTitle.textContent = PAGE_TITLE;
   finaleText.textContent = FINALE_TEXT;
+  if (videoNote) videoNote.textContent = VIDEO_NOTE_TEXT;
+
+  function setVideoNote(nextText) {
+    if (!videoNote || videoNote.textContent === nextText) return;
+    if (reducedMotion) {
+      videoNote.textContent = nextText;
+      return;
+    }
+    videoNote.classList.add('is-swapping');
+    setTimeout(() => {
+      videoNote.textContent = nextText;
+      videoNote.classList.remove('is-swapping');
+    }, 220);
+  }
 
   const ctx = canvas.getContext('2d');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -164,12 +181,14 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
             isPlaying = true;
             mainPlayBtn.textContent = 'Pause video';
             finaleCard.hidden = true;
+            setVideoNote(VIDEO_NOTE_TEXT);
           } else if (ev.data === YT.PlayerState.PAUSED) {
             isPlaying = false;
             mainPlayBtn.textContent = 'Play video';
           } else if (ev.data === YT.PlayerState.ENDED) {
             isPlaying = false;
             mainPlayBtn.textContent = 'Replay video';
+            setVideoNote(VIDEO_NOTE_END_TEXT);
             window.SFX?.fanfare();
             bounceChars();
             spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 70, 7.5);
@@ -223,6 +242,7 @@ const SHARE_SONG_LABEL = ""; // Empty by default (clean card); add small text he
 
   btnReplayVideo.addEventListener('click', () => {
     finaleCard.hidden = true;
+    setVideoNote(VIDEO_NOTE_TEXT);
     if (player && playerReady) {
       player.seekTo(0, true);
       player.playVideo();

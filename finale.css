@@ -125,6 +125,40 @@ html, body {
   text-shadow: 0 2px 12px rgba(255, 255, 255, 0.95);
 }
 
+.video-note {
+  margin: 2px 0 6px;
+  padding: 6px 16px;
+  max-width: min(92vw, 480px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  border: 1.5px solid rgba(242, 139, 178, 0.65);
+  box-shadow: 0 4px 14px rgba(229, 107, 154, 0.16);
+  font-size: clamp(0.76rem, 2.7vw, 0.9rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+  text-align: center;
+  text-wrap: balance;
+  transition: opacity 0.22s ease;
+  animation: noteBob 3s ease-in-out infinite;
+}
+
+.video-note.is-swapping {
+  opacity: 0;
+}
+
+@keyframes noteBob {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 4px 14px rgba(229, 107, 154, 0.16);
+  }
+  50% {
+    transform: translateY(-2.5px);
+    box-shadow: 0 7px 18px rgba(229, 107, 154, 0.26);
+  }
+}
+
 /* Desktop flanking layout */
 .finale-stage {
   width: 100%;
@@ -462,10 +496,15 @@ html, body {
   .char-right { grid-column: 2; grid-row: 2; justify-self: start; }
 }
 
+@media (max-width: 480px) {
+  .video-note { border-radius: 18px; }
+}
+
 @media (min-width: 769px) and (max-height: 760px) {
-  .page { padding: 30px 16px 16px; gap: 10px; }
-  .page-title { font-size: clamp(2rem, 4.5vw, 2.9rem); }
-  .video-col { width: min(84vw, 580px); gap: 10px; }
+  .page { padding: 26px 16px 14px; gap: 8px; }
+  .page-title { font-size: clamp(2rem, 4.4vw, 2.8rem); }
+  .video-note { margin: 0 0 2px; }
+  .video-col { width: min(82vw, 550px); gap: 10px; }
   .side-char { width: clamp(100px, 13vw, 160px); }
 }
 
